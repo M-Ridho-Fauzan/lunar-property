@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "seo-geo": {
+      "source": "oegeyilmaz9/seo-aeo-geo-ultimate",
+      "sourceType": "github",
+      "skillPath": "skills/seo-geo/SKILL.md",
+      "computedHash": "6d120a77cd39ef11b5ca83c49cf18d996b3490880571c9cad03ed7a0c4fbced8"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# Lunar Property design foundation
+
+## Visual direction from the source
+
+Dark Luxury Editorial is approved. The two images on page 1 of requirement.pdf show a classical wordmark with a crescent and fine horizontal strokes, and a separate skyline against a cratered moon. The dark and light screenshots on pp. 3–4 pair a left-aligned serif headline with a moon on the right. The light reference changes the navigation surface while retaining a dark hero. Use these as compositional references. Obtain original logos, an approved inverse and rights before publishing.
+
+Lead with real property photography, a precise unit name and one clear inquiry action. Keep champagne accents scarce. Use a four-point star, crescent or fine divider where it serves the identity. Reserve the dripping detail for the approved mark. Placeholder moon art and sample unit photographs carry no property evidence.
+
+## Source palette and semantic roles
+
+| Role | Dark default | Light |
+|---|---|---|
+| Canvas | #0A0A0B | #F5F5F2 |
+| Surface / hover | #141416 / #1C1C1F | #FFFFFF / #ECECE8 |
+| Decorative divider | #2A2A2E | #DADAD4 |
+| Text / subdued | #F5F5F2 / #9A9AA0 | #0A0A0B / #5E5E64 |
+| Brand accent / hover | #D9B97A / #E8CC94 | #A8843F / #8C6D30 |
+| Success | #4FA37A | #2E7D59 |
+| Warning / error / info | #D99A3D / #D9534F / #6E9BD1 | Same source swatches, pair with readable text |
+
+Proposed accessible roles preserve the source swatches. Dark ink on gold gives 10.53:1 in dark theme and 5.69:1 on the default light CTA. Light-theme gold text on canvas gives only 3.18:1. Use #765A28 for normal-size linked text (5.89:1) and underline it. For a light-theme filled hover using #8C6D30, white text gives 4.83:1. These are calculated solid-color pairs. Check overlays, focus rings, borders, disabled states and actual text sizes in the rendered UI. Status color accompanies a text label and never represents live inventory.
+
+## Proposed scales
+
+| Element | Starting specification |
+|---|---|
+| Type | Cormorant Garamond headings, DM Sans body. PDF alternatives are Playfair Display and Inter. Display 44–80px, section 32–48px, unit heading 24–32px, body 16–18px at 1.5 line height, compact labels 14px. Use rem units and verify zoom. |
+| Space | 4, 8, 12, 16, 24, 32, 48, 64, 96 and 144px. Gutters 20/32/48px. Reading measure about 65 characters. Maximum composition width 1440px. |
+| Layout | Single readable column on narrow screens. Expand facts and gallery when the content fits. At wide sizes pair one dominant photo with two supporting images. Preserve the DOM reading order. |
+| Controls | 1px visible boundary where required, 2–4px corners, proposed touch area 44px. Let date controls and long rental options wrap. Keep labels visible above fields. |
+
+## Interaction and imagery
+
+Default to dark on first visit, preserve a user's explicit light choice and give the theme switch an accessible name and state. Aim for direct control feedback. Decorative 300–600ms fades follow the PDF. With reduced motion, remove parallax and reveal delays and keep content visible. Check keyboard focus order and use an offset focus indicator visible against both themes. A sticky mobile CTA must clear safe areas, errors and focused controls.
+
+Each unit shows identity, supported duration, capacity and pricing basis before the form. Active, hover, focus, selected, invalid, empty and prototype-disabled states need distinct cues. Attach errors to fields, retain entries after validation and explain when a prototype cannot open WhatsApp. Use a plain empty state when no unit is eligible.
+
+Use licensed room, building and amenity photos with dimensions, intentional focal points and truthful color. Mild warm grading can connect images across a spread. Avoid aggressive cropping, heavy overlays that conceal room detail, artificial ratings, decorative dashboards, repeated promo cards and oversized heroes that hide the offerings. Verify both themes at 320, 390, 768 and 1440px, 200% zoom, keyboard and reduced motion before accepting UI. The proposed scales require a real unit and representative Indonesian copy for approval.
