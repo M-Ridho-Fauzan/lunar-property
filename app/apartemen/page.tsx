@@ -2,30 +2,31 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ApartmentList } from '@/components/apartment-list'
 import { publishedApartments } from '@/lib/content'
 import { getSitePolicy } from '@/lib/site-policy'
 
-export const metadata: Metadata = { title: 'Apartments' }
+export const metadata: Metadata = {
+  title: 'Apartment catalog | Lunar Property',
+  description: 'Browse apartments by building and city, then review the space, guest capacity and rental options for each stay.'
+}
 
 export default function ApartmentsPage() {
-  if (!publishedApartments.length && getSitePolicy().mode === 'production') notFound()
+  const prototype = getSitePolicy().mode === 'prototype'
+  if (!publishedApartments.length && !prototype) notFound()
 
   return (
-    <section className="content-stack">
-      <h1 className="page-heading">Apartments</h1>
-      {publishedApartments.length ? (
-        <ul className="card-list">
-          {publishedApartments.map(apartment => (
-            <li className="editorial-card editorial-card--split" key={apartment.slug}>
-              <div className="card-copy">
-                <h2><Link href={apartment.permalink}>{apartment.title}</Link></h2>
-                <p className="muted">{apartment.location.building}, {apartment.location.city}</p>
-              </div>
-              {apartment.demo && <span className="badge">Demo</span>}
-            </li>
-          ))}
-        </ul>
-      ) : <p>No apartments are available to preview.</p>}
-    </section>
+    <>
+      <header className="catalog-intro">
+        <Link className="text-link collection-link" href="/">← Home</Link>
+        <div className="catalog-title">
+          <h1 className="page-heading">The apartment catalog</h1>
+          <p>{prototype
+            ? 'Explore the demo collection. Each sample shows the space and rental terms. Inquiries stay on this device.'
+            : 'Find each apartment’s location, layout and rental terms before making an inquiry.'}</p>
+        </div>
+      </header>
+      <ApartmentList apartments={publishedApartments} heading="h2" />
+    </>
   )
 }

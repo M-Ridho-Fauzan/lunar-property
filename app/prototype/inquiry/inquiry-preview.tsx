@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export function InquiryPreview() {
+export function InquiryPreview({ apartmentTitle }: { apartmentTitle?: string }) {
   const [message, setMessage] = useState('')
   const [preview, setPreview] = useState('')
   const trimmed = message.trim()
@@ -25,7 +25,7 @@ export function InquiryPreview() {
         className="button button--primary"
         type="button"
         disabled={!trimmed}
-        onClick={() => setPreview(trimmed)}
+        onClick={() => setPreview(apartmentTitle ? `${apartmentTitle}\n${trimmed}` : trimmed)}
       >
         Preview message
       </button>

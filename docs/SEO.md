@@ -2,7 +2,7 @@
 
 ## Current baseline
 
-The root title/description are starter text and the document language is English. MDX page metadata sets a title, post metadata can supply a description. The routes import starter collections. The starter exposes crawlable robots.txt and suppresses indexability using HTML and host-specific response directives. It publishes no sitemap. Verified apartment metadata, canonicals and structured data belong to the production content phase.
+The English landing page and apartment catalog have distinct titles and descriptions. Both render eligible unit details and descriptive internal links in the initial HTML. Apartment detail metadata comes from the same Velite record. The prototype sends noindex in HTML and response headers and allows crawling in robots.txt. Local builds expose no sitemap. Production canonicals, structured data and sitemap eligibility require approved inventory and an official origin.
 
 ## Production acceptance
 

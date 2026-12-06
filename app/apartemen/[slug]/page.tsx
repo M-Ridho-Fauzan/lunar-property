@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { InquiryPreview } from '@/app/prototype/inquiry/inquiry-preview'
+import { RentalOptions } from '@/components/rental-options'
 import { MDXContent } from '@/components/mdx-content'
 import { MediaFigure } from '@/components/media-figure'
 import { getApartmentBySlug, publishedApartments } from '@/lib/content'
@@ -34,6 +36,7 @@ export default async function ApartmentPage({ params }: Props) {
     <article className="editorial-grid">
       <div className="content-stack">
         <header className="page-intro">
+          <Link className="text-link collection-link" href="/apartemen">← Apartment catalog</Link>
           <h1 className="page-heading">{apartment.title}</h1>
           {apartment.demo && <span className="badge">Demo apartment</span>}
           <p>{apartment.location.building}, {apartment.location.city}</p>
@@ -48,23 +51,14 @@ export default async function ApartmentPage({ params }: Props) {
         </div>
         <section className="rental-options">
           <h2>Rental options</h2>
-          <ul>
-            {apartment.rentalOptions.filter(option => option.enabled).map(option => {
-              const { minDuration, maxDuration, unit, price } = option
-              const duration = minDuration === maxDuration ? minDuration : `${minDuration}–${maxDuration}`
-              const formattedPrice = price && new Intl.NumberFormat('en', { style: 'currency', currency: price.currency }).format(price.amount)
-
-              return (
-                <li key={option.id}>
-                  {option.label} · {duration} {unit}{maxDuration !== 1 && 's'}
-                  {formattedPrice && <span> · {formattedPrice} per {unit}</span>}
-                </li>
-              )
-            })}
-          </ul>
+          <RentalOptions options={apartment.rentalOptions} />
         </section>
         {getSitePolicy().mode === 'prototype' && (
-          <div><Link className="button button--primary" href="/prototype/inquiry">Try the inquiry demo</Link></div>
+          <details className="unit-inquiry" id="inquiry">
+            <summary>Preview an inquiry for {apartment.title}</summary>
+            <p className="muted">This prototype keeps your message on this device.</p>
+            <InquiryPreview apartmentTitle={apartment.title} />
+          </details>
         )}
       </div>
       <div className="media-gallery">
@@ -73,8 +67,7 @@ export default async function ApartmentPage({ params }: Props) {
             key={`${image.src}-${index}`}
             image={image}
             alt={alt}
-            caption={apartment.demo ? 'Sample image' : credit}
-            sample={apartment.demo}
+            caption={credit}
             sizes={index === 0
               ? '(min-width: 90rem) 34rem, (min-width: 56rem) 42vw, 100vw'
               : '(min-width: 90rem) 17rem, (min-width: 56rem) 21vw, 100vw'}

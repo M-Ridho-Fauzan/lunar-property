@@ -223,3 +223,33 @@ Additional captures include the [listing](evidence/phase-04/catalog-1440-dark.pn
 Changed files include `app/globals.css`, the root layout and existing homepage, MDX page, post, apartment and prototype inquiry templates, `components/mode-toggle.tsx`, `components/callout.tsx` and `components/media-figure.tsx`. The About and Contact sample MDX headings and image alt handling were aligned with the new shell. The synthetic apartment MDX uses its existing sample copy for the meta description. Assets include two WOFF2 files with their license notices. Regression changes are in `tests/design-system.spec.ts` and `tests/prototype.spec.ts`. Documentation changes are in DESIGN.md, this report and the readiness checklist.
 
 The Impeccable launcher could not initialize its engine cache. Review used its written guidance, the source PDF, the Web Interface Guidelines and browser evidence. The local design system is ready for the next approved product slice. Final logo and property assets, localized production copy, owner content approvals, authoritative Git and secret history, and deployed-host checks remain release gates.
+
+## Phase 05 landing page and apartment catalog
+
+**6 December 2026 · local Phase 05 working tree based on `f4f2432`**
+
+The current directory, writable project workspace and Git root match `D:\All Gabut\Gawe\Aprtement Transit V2\nextjs`. The handoff tree was clean. `git rev-parse HEAD origin/main` and `git ls-remote --exit-code origin refs/heads/main` matched `f4f2432981e6ba749e4f17a253edb1ba967b7c6f` on [origin](https://github.com/M-Ridho-Fauzan/lunar-property). History contains the initial commit and the Phase 01–04 handoff. The checkout tracks the four reviewed Lunar skills, project settings, lockfile and Phase 04 evidence. Both private requirement PDFs are also tracked despite the ignore rule. They sit outside the website asset directory. Review repository access and private-source handling with the maintainer before sharing.
+
+The landing page introduces Lunar Property and features up to three eligible apartments in collection order. The catalog uses every eligible record. Both share a server-rendered offering and rental terms, including building, city, area, room type, capacity, enabled duration ranges and any supplied price with its basis. The single demo studio has no published rate. Its detail page offers a local inquiry preview bound to the unit. The standalone inquiry fixture and sample article links remain reachable.
+
+Two original ImageGen studies depict a cratered moon over curved balconies and a sunlit fictional studio with a linen daybed. The architectural illustration stays dark in both themes. The studio image and its credit belong to the demo MDX record and follow its publication gate. Both images use local WebP sources and responsive Next image delivery.
+
+| Gate | Verified result |
+|---|---|
+| `pnpm run content`, `pnpm run lint`, `pnpm run typecheck` | All exited 0 with the existing dependencies and lockfile. |
+| `pnpm run test:e2e` with installed Chrome | Playwright ran `pnpm run build` for each mode. Prototype passed 14 tests, with one production-only skip. With `LUNAR_TEST_PRODUCTION=1`, 13 passed, with two prototype-only skips. The recipient was empty in both runs. |
+| Apartment journey | Followed the landing CTA through the catalog to the sample detail, opened the unit inquiry by keyboard and verified the unit name and text in the local preview. Production rendered the homepage empty state, omitted catalog links, returned 404 for the empty catalog and demo detail, and excluded the studio image from generated assets. |
+| Accessibility | axe-core returned zero violations for the selected WCAG A/AA rules at 390px in both themes on the landing, catalog, sample detail and standalone inquiry. Keyboard skip, theme persistence and local-message containment checks passed. |
+| Playwright CLI and Chrome DevTools | Inspected both pages at four widths in both themes. Each had one main heading, loaded imagery, a unit link at least 44px high and no horizontal overflow. DevTools confirmed visible focus and reduced-motion control transitions of zero duration. A separate 200% CSS zoom probe with a long Indonesian unit name fit both pages. The final CLI capture returned 16 screenshots and zero page, console or HTTP errors. |
+| Raw HTTP on `127.0.0.1:43925` | Home, catalog, sample detail and inquiry returned 200 with HTML and header noindex. The initial home and catalog HTML linked to the sample detail. Draft and unknown apartment paths returned 404, robots.txt allowed crawling and sitemap.xml returned 404. The sampled private PDF URL returned 404. |
+
+The initial mobile caption overlapped the moon, and the desktop crop clipped its upper edge. The final captures show the repositioned caption and corrected crop. The first screenshot sweep timed out while the saved theme was being restored. Waiting for the toggle and document state to agree resolved it. The Impeccable engine could not initialize its external cache. Review used its written guidance, the supplied visual references and browser evidence.
+
+| Viewport | Landing | Catalog |
+|---|---|---|
+| 320px | [Dark](evidence/phase-05/home-320-dark.png) · [Light](evidence/phase-05/home-320-light.png) | [Dark](evidence/phase-05/catalog-320-dark.png) · [Light](evidence/phase-05/catalog-320-light.png) |
+| 390px | [Dark](evidence/phase-05/home-390-dark.png) · [Light](evidence/phase-05/home-390-light.png) | [Dark](evidence/phase-05/catalog-390-dark.png) · [Light](evidence/phase-05/catalog-390-light.png) |
+| 768px | [Dark](evidence/phase-05/home-768-dark.png) · [Light](evidence/phase-05/home-768-light.png) | [Dark](evidence/phase-05/catalog-768-dark.png) · [Light](evidence/phase-05/catalog-768-light.png) |
+| 1440px | [Dark](evidence/phase-05/home-1440-dark.png) · [Light](evidence/phase-05/home-1440-light.png) | [Dark](evidence/phase-05/catalog-1440-dark.png) · [Light](evidence/phase-05/catalog-1440-light.png) |
+
+Public release still requires private-source review and redacted secret scans, owner-approved inventory, asset rights and terms, a verified recipient and official origin, final localized accessibility and performance acceptance, and deployed-host checks. Phase 05 ran on loopback only.

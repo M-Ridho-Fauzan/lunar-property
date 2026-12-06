@@ -2,7 +2,7 @@
 
 Velite supports pages, posts, options, categories and tags. Pages and posts share a publication gate before MDX, Markdown and public asset processing. Set `draft: true` to exclude a record in both modes. Production also requires `verified: true`, reserved for owner-approved public content. Existing starter records default to unverified and appear only in the labeled prototype. Listing, metadata, taxonomy counts and static parameters use those filtered collections.
 
-Add apartment MDX under `content/apartments/<slug>/index.mdx`. Store referenced photos alongside the record or in its subfolders. The collection feeds `/apartemen` and `/apartemen/<slug>`. The included sample and draft contain synthetic content and color squares. The six offerings from the owner PDF still require verification.
+Add apartment MDX under `content/apartments/<slug>/index.mdx`. Store referenced photos alongside the record or in its subfolders. The collection feeds `/apartemen` and `/apartemen/<slug>`. The sample studio uses a labeled AI-generated interior study. The excluded draft uses a color square. The six offerings from the owner PDF still require verification.
 
 Use `draft: true` to keep incomplete work outside generated records and public media in both modes. Mark synthetic records `demo: true`. Even if someone sets `verified: true` on a demo, production excludes it. Production requires `verified: true`, an eligible site mode and an owner-approved global `APARTMENT_WHATSAPP_RECIPIENT` set at build time as 7?15 international digits without a plus sign. The recipient stays outside Velite output and there is no live handoff in this phase.
 

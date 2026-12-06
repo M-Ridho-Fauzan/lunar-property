@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="site-header" id="top">
             <div className="masthead site-width">
               <div className="identity">
-                <Link className="brand" href="/">
+                <Link className="brand" href="/" prefetch={false}>
                   <span className="brand-name">Lunar</span>
                   <span className="brand-detail">Property</span>
                 </Link>
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ModeToggle />
               <nav className="site-nav" aria-label="Primary">
                 <ul>
-                  {publishedApartments.length > 0 && <li><Link href="/apartemen">Apartments</Link></li>}
+                  {(policy.mode === 'prototype' || publishedApartments.length > 0) && <li><Link href="/apartemen" prefetch={false}>Apartments</Link></li>}
                   {getPageBySlug('about') && <li><Link href="/about" prefetch={false}>About</Link></li>}
                   {getPageBySlug('contact') && <li><Link href="/contact" prefetch={false}>Contact</Link></li>}
                   {policy.mode === 'prototype' && <li><Link className="nav-inquiry" href="/prototype/inquiry">Inquiry demo</Link></li>}

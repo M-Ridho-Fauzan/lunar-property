@@ -115,7 +115,7 @@ test('axe checks the prototype inquiry and apartment routes', async ({ page }) =
   test.skip(production, 'Prototype-only fixtures')
   await page.setViewportSize({ width: 390, height: 844 })
   for (const theme of ['dark', 'light']) {
-    for (const route of [fixture, '/apartemen', '/apartemen/sample-apartment']) {
+    for (const route of ['/', fixture, '/apartemen', '/apartemen/sample-apartment']) {
       await page.goto(route)
       const toggle = page.getByRole('button', { name: 'Light theme' })
       const currentLight = await page.locator('html').evaluate(root => root.classList.contains('light'))
