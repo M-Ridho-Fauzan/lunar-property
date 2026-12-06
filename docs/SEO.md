@@ -2,7 +2,7 @@
 
 ## Current baseline
 
-The root title/description are starter text and the document language is English. MDX page metadata sets a title, post metadata can supply a description. The routes import starter collections. No apartment metadata, robots route, sitemap, verified canonical host, breadcrumb markup or prototype noindex policy was found in source.
+The root title/description are starter text and the document language is English. MDX page metadata sets a title, post metadata can supply a description. The routes import starter collections. The starter exposes crawlable robots.txt and suppresses indexability using HTML and host-specific response directives. It publishes no sitemap. Verified apartment metadata, canonicals and structured data belong to the production content phase.
 
 ## Production acceptance
 

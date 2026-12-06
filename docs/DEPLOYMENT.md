@@ -1,6 +1,6 @@
 # Deployment policy
 
-The current starter has no verified Lunar deployment or mode enforcement. The following gates apply before publishing.
+The local implementation validates site mode at build time. A live Lunar deployment still requires the host checks below.
 
 | Target | Required behavior | Evidence |
 |---|---|---|
@@ -8,6 +8,10 @@ The current starter has no verified Lunar deployment or mode enforcement. The fo
 | Approved production | Use a separately approved production deployment and official HTTPS host. Require reviewed facts, property assets, public policies and verified recipient. Index only canonical published records. | Check final origin after redirects, canonical, social metadata, sitemap, robots, direct draft/unknown 404 and a locally intercepted handoff. Record owner sign-off. |
 | Alternate hosts and rollback | Temporary hosts retain noindex or redirect to the approved host as appropriate. Protect sensitive previews with Vercel access controls. | Request the same paths on the preview alias, generated deployment URL and official alias. Confirm a rollback restores the intended mode, content and recipient together. |
 
-Proposed config separates explicit site mode from NODE_ENV. A Vercel production build on a temporary domain is still a prototype. For static HTML, host-specific response headers, access protection or redirects must cover deployment aliases that share the same build. Do not enable indexing globally in an artifact served unguarded on multiple hosts.
+The default is prototype even in a Next.js production build. Opt in with `SITE_MODE=production` and an owner-approved `SITE_ORIGIN` containing a bare HTTPS custom-domain origin. Missing or invalid settings select prototype. A Vercel deployment also requires the production target. Use the Vercel system environment variables and keep production settings scoped to that target.
+
+Prototype HTML carries a robots meta directive and all prototype responses carry `X-Robots-Tag: noindex`. A production artifact applies the same header to every incoming host except the exact configured hostname. The starter remains noindex on the canonical hostname while it has zero verified records. The synthetic inquiry route exists in prototype and only previews the text locally. The current build has no live inquiry transport.
+
+Both rules and content are generated at build time. Make mode or hostname changes with a rebuild. Validate the official alias, each temporary alias and the generated Vercel URL using actual responses before publishing. Public noindex is an indexing control. Use deployment protection for private material.
 
 Use Git-based deploy after the source checkout and project ownership are confirmed. Record tested revision, build outputs, aliases, mode and rollback target. Review private PDF handling before committing. No deployment, account connection or DNS change occurred during the foundation audit. [Vercel deployment protection](https://vercel.com/docs/deployment-protection)

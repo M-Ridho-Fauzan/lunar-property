@@ -1,8 +1,13 @@
-export function Callout({ type = 'default', ...props }: { children?: React.ReactNode; type?: 'default' | 'warning' | 'danger' }) {
+import type { ReactNode } from 'react'
+
+type CalloutTone = 'default' | 'warning' | 'danger'
+
+export function Callout({ type = 'default', children }: { children?: ReactNode; type?: CalloutTone }) {
   return (
-    <div
-      className={`my-6 flex items-start rounded-md border border-l-4 p-4${type === 'danger' ? 'border-red-900 bg-red-50' : type === 'warning' ? 'border-yellow-900 bg-yellow-50' : ''}`}
-      {...props}
-    />
+    <div className={`callout callout--${type}`}>
+      {type === 'warning' && <span className="sr-only">Warning. </span>}
+      {type === 'danger' && <span className="sr-only">Important. </span>}
+      {children}
+    </div>
   )
 }

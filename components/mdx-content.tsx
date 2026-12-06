@@ -16,7 +16,7 @@ const useMDXComponent = (code: string) => {
 interface MDXProps {
   code: string
   components?: Record<string, React.ComponentType>
-  [key: string]: any
+  [key: string]: unknown
 }
 
 export const MDXContent = ({ code, components, ...props }: MDXProps) => {

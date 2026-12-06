@@ -1,29 +1,29 @@
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
-import { posts } from '#velite'
+import { MediaFigure } from '@/components/media-figure'
+import { getPostBySlug, publishedPosts } from '@/lib/content'
+
+export const dynamicParams = false
 
 interface PostProps {
   params: Promise<{ slug: string }>
 }
 
-function getPostBySlug(slug: string) {
-  return posts.find(post => post.slug === slug)
-}
-
 export default async function PostPage({ params }: PostProps) {
   const { slug } = await params
   const post = getPostBySlug(slug)
-
   if (post == null) notFound()
 
   return (
-    <article className="prose lg:prose-lg dark:prose-invert py-6">
-      <h1 className="mb-2">{post.title}</h1>
-      {post.description && <p className="mt-0 text-xl text-slate-700 dark:text-slate-200">{post.description}</p>}
-      {post.cover && <Image src={post.cover} alt={post.title} placeholder="blur" />}
-      <hr className="my-4" />
-      <div className="prose" dangerouslySetInnerHTML={{ __html: post.content }}></div>
+    <article className="content-stack">
+      <header className="page-intro">
+        <h1 className="page-heading">{post.title}</h1>
+        {post.description && <p>{post.description}</p>}
+      </header>
+      <div className="prose editorial-prose">
+        {post.cover && <MediaFigure image={post.cover} alt={post.title} sizes="(min-width: 48rem) 42rem, 100vw" />}
+        <div dangerouslySetInnerHTML={{ __html: post.content }} />
+      </div>
     </article>
   )
 }
@@ -36,5 +36,5 @@ export async function generateMetadata({ params }: PostProps) {
 }
 
 export function generateStaticParams() {
-  return posts.map(post => ({ slug: post.slug }))
+  return publishedPosts.map(post => ({ slug: post.slug }))
 }

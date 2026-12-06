@@ -8,7 +8,9 @@
     "build": "next build",
     "typecheck": "tsc --noEmit --incremental false",
     "start": "next start",
-    "content": "velite --clean --strict"
+    "content": "velite --clean --strict",
+    "lint": "eslint .",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.12",
@@ -32,5 +34,12 @@
       "@tailwindcss/typography@0.5.20>postcss-selector-parser": "6.1.5",
       "velite@0.4.0>sharp": "0.35.6"
     }
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "16.4.6",
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1",
+    "eslint": "10.16.0",
+    "typescript-eslint": "8.74.0"
   }
 }

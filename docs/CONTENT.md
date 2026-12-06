@@ -1,6 +1,10 @@
 # Apartment publishing contract
 
-The active Velite configuration accepts pages, posts, options, categories and tags. It has no apartments collection. The contract below is proposed for a future implementation. The six units in the printed owner prototype are sample records.
+Velite supports pages, posts, options, categories and tags. Pages and posts share a publication gate before MDX, Markdown and public asset processing. Set `draft: true` to exclude a record in both modes. Production also requires `verified: true`, reserved for owner-approved public content. Existing starter records default to unverified and appear only in the labeled prototype. Listing, metadata, taxonomy counts and static parameters use those filtered collections.
+
+Add apartment MDX under `content/apartments/<slug>/index.mdx`. Store referenced photos alongside the record or in its subfolders. The collection feeds `/apartemen` and `/apartemen/<slug>`. The included sample and draft contain synthetic content and color squares. The six offerings from the owner PDF still require verification.
+
+Use `draft: true` to keep incomplete work outside generated records and public media in both modes. Mark synthetic records `demo: true`. Even if someone sets `verified: true` on a demo, production excludes it. Production requires `verified: true`, an eligible site mode and an owner-approved global `APARTMENT_WHATSAPP_RECIPIENT` set at build time as 7?15 international digits without a plus sign. The recipient stays outside Velite output and there is no live handoff in this phase.
 
 | Field group | Publishing rule |
 |---|---|
@@ -10,6 +14,8 @@ The active Velite configuration accepts pages, posts, options, categories and ta
 | Prices | Store an approved amount, currency and rental basis together. A missing amount renders approved inquiry wording or is omitted. Never turn an unknown into zero or calculate monthly rates from nightly samples. |
 | Media | Use locally owned/licensed assets, verified paths, dimensions, descriptive Indonesian alt where appropriate, and required credits. Keep a private rights record. |
 | Editorial | Trusted MDX prose plus optional unique SEO title/description. Render the reusable inquiry outside the MDX body. Exclude personal guest data and unsupported testimonials. |
+
+The current schema uses `location.city`, `location.building`, optional `location.address`, `roomType`, `areaSqm`, `maxGuests`, optional `amenities`, and at least one `images` entry with `image`, `alt` and optional `credit`. Each `rentalOptions` entry has `id`, `label`, `unit` (hour, night, day or month), `minDuration`, `maxDuration`, `enabled` and optional `price.amount` and `price.currency`. The option unit is the price basis. An enabled option and unique IDs are required. Use optional `seo.title` and `seo.description` for metadata.
 
 Author from owner evidence, review facts and photo rights, compile Velite, inspect the generated record, check preview and obtain approval before production. Changing a public slug requires an approved redirect. A published production offering must be verified, have appropriate images and at least one supported inquiry option and resolve an approved contact. If contacts may vary per unit, resolve a reviewed config ID. Never accept the recipient from form input.
 

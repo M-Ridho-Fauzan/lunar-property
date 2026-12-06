@@ -1,5 +1,28 @@
 import rehypePrettyCode from 'rehype-pretty-code'
-import { defineCollection, defineConfig, s } from 'velite'
+import { defineCollection, defineConfig, s, type Schema } from 'velite'
+
+import { apartmentSchema } from './lib/apartment-schema'
+import { getSitePolicy, isApartmentPublishable, isPublishable } from './lib/site-policy'
+
+const sitePolicy = getSitePolicy()
+
+// Gate Markdown, MDX and asset schemas before they can copy anything to public/static.
+function publicationSchema<T extends Schema>(
+  schema: T,
+  eligible = (record: Parameters<typeof isPublishable>[0]) => isPublishable(record, sitePolicy.mode)
+) {
+  return s.object({
+    draft: s.boolean().default(false),
+    verified: s.boolean().default(false),
+    demo: s.boolean().default(false)
+  }).passthrough()
+    .transform(record => ({ eligible: eligible(record), record }))
+    .pipe(s.discriminatedUnion('eligible', [
+      s.object({ eligible: s.literal(false) }),
+      s.object({ eligible: s.literal(true), record: schema })
+    ]))
+    .transform(entry => 'record' in entry ? entry.record : null)
+}
 
 const slugify = (input: string) =>
   input
@@ -75,19 +98,19 @@ const tags = defineCollection({
 const pages = defineCollection({
   name: 'Page',
   pattern: 'pages/**/*.mdx',
-  schema: s
+  schema: publicationSchema(s
     .object({
       title: s.string().max(99),
-      slug: s.slug('global', ['admin', 'login']),
+      slug: s.slug('global', ['admin', 'login', 'prototype', 'apartemen']),
       body: s.mdx()
     })
-    .transform(data => ({ ...data, permalink: `/${data.slug}` }))
+    .transform(data => ({ ...data, permalink: `/${data.slug}` })))
 })
 
 const posts = defineCollection({
   name: 'Post',
   pattern: 'posts/**/*.md',
-  schema: s
+  schema: publicationSchema(s
     .object({
       title: s.string().max(99),
       slug: s.slug('post'),
@@ -96,7 +119,6 @@ const posts = defineCollection({
       cover: s.image().optional(),
       video: s.file().optional(),
       description: s.string().max(999).optional(),
-      draft: s.boolean().default(false),
       featured: s.boolean().default(false),
       categories: s.array(s.string()).default(['Journal']),
       tags: s.array(s.string()).default([]),
@@ -106,7 +128,16 @@ const posts = defineCollection({
       excerpt: s.excerpt(),
       content: s.markdown()
     })
-    .transform(data => ({ ...data, updated: data.updated ?? data.date, permalink: `/blog/${data.slug}` }))
+    .transform(data => ({ ...data, updated: data.updated ?? data.date, permalink: `/posts/${data.slug}` })))
+})
+
+const apartments = defineCollection({
+  name: 'Apartment',
+  pattern: 'apartments/**/*.mdx',
+  schema: publicationSchema(
+    apartmentSchema.transform(data => ({ ...data, permalink: `/apartemen/${data.slug}` })),
+    record => isApartmentPublishable(record, sitePolicy.mode, process.env.APARTMENT_WHATSAPP_RECIPIENT)
+  )
 })
 
 export default defineConfig({
@@ -118,16 +149,16 @@ export default defineConfig({
     name: '[name]-[hash:6].[ext]',
     clean: true
   },
-  collections: { options, categories, tags, pages, posts },
+  collections: { options, categories, tags, pages, posts, apartments },
   markdown: { rehypePlugins: [rehypePrettyCode] },
   prepare: ({ categories, tags, posts }) => {
-    const docs = posts.filter(i => process.env.NODE_ENV !== 'production' || !i.draft)
+    const docs = posts.filter(post => post != null)
 
     // missing categories, tags from posts or courses inlined
     const categoriesFromDoc = Array.from(new Set(docs.flatMap(i => i.categories))).filter(i => categories.find(j => j.name === i) == null)
     categories.push(...categoriesFromDoc.map(name => ({ name, slug: slugify(name), permalink: '', count: { total: 0, posts: 0 } })))
     for (const category of categories) {
-      category.count.posts = posts.filter(j => j.categories.includes(category.name)).length
+      category.count.posts = docs.filter(j => j.categories.includes(category.name)).length
       category.count.total = category.count.posts
       category.permalink = `/${category.slug}`
     }
@@ -135,7 +166,7 @@ export default defineConfig({
     const tagsFromDoc = Array.from(new Set(docs.flatMap(i => i.tags))).filter(i => tags.find(j => j.name === i) == null)
     tags.push(...tagsFromDoc.map(name => ({ name, slug: slugify(name), permalink: '', count: { total: 0, posts: 0 } })))
     for (const tag of tags) {
-      tag.count.posts = posts.filter(j => j.tags.includes(tag.name)).length
+      tag.count.posts = docs.filter(j => j.tags.includes(tag.name)).length
       tag.count.total = tag.count.posts
       tag.permalink = `/${tag.slug}`
     }

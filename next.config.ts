@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next'
 import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants'
 
+import { getSitePolicy } from './lib/site-policy'
+
 export default async function configure(phase: string): Promise<NextConfig> {
   const watch = phase === PHASE_DEVELOPMENT_SERVER
 
@@ -12,5 +14,16 @@ export default async function configure(phase: string): Promise<NextConfig> {
     process.env.VELITE_STARTED = '1'
   }
 
-  return {}
+  const policy = getSitePolicy()
+  return {
+    async headers() {
+      return [{
+        source: '/:path*',
+        ...(policy.mode === 'production' && {
+          missing: [{ type: 'host', value: policy.hostname.replaceAll('.', '\\.') }]
+        }),
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
+      }]
+    }
+  }
 }

@@ -1,6 +1,6 @@
 # Readiness checklist
 
-Baseline and roadmap step 1 remediation recorded 5 December 2026. A checked item has evidence in the [foundation report](FOUNDATION-REPORT.md). For each open gate, record the date, revision or archive identity, target mode/host, command and actual result when it closes.
+Baseline and roadmap step 1 recorded 5 December 2026. Local prototype safety and quality verification recorded 6 December 2026. A checked item has evidence in the [foundation report](FOUNDATION-REPORT.md). For each open gate, record the date, revision or archive identity, target mode/host, command and actual result when it closes.
 
 ## Foundation evidence
 
@@ -18,18 +18,25 @@ Baseline and roadmap step 1 remediation recorded 5 December 2026. A checked item
 - [x] Velite dev watch reflected a post creation, edit and deletion in generated JSON and the corresponding dev route.
 - [x] A production browser smoke passed at 390px and 1440px, including the optimized cover and missing-route 404.
 - [x] Record affected packages, applicability and fixed versions. Verify the targeted pnpm lockfile changes and rerun production and full audits. Both returned zero known advisories.
-- [ ] Run the remaining release gates for lint, persistent unit and browser regression tests, and redacted current-tree and Git-history secret scans.
-- [ ] With mode unset, a temporary host and a production-mode build on a temporary host remain prototype-safe. Invalid config cannot create live routing.
-- [ ] Landing and detail fixtures are visibly labeled. No forwarded message, wa.me link, analytics payload or network request containing form entries is generated in prototype. Test through the normal UI.
-- [ ] Inspect raw response/HTML for noindex on each public HTML route. No prototype records appear in a sitemap. Restrict access when owner material is confidential.
-- [ ] With valid unit, excluded draft and unknown slug fixtures, assert listing, direct URLs, related units and metadata are consistent. Production draft and unknown routes return 404.
+- [x] Run ESLint and persistent mode, eligibility and browser regression tests for both local artifacts.
+- [ ] Run redacted current-tree and Git-history secret scans on the authoritative checkout.
+- [x] Local production builds default to prototype. Invalid mode or origin and non-production Vercel settings fail closed in policy tests. Temporary and unknown request hosts receive noindex in both local artifacts.
+- [x] Starter pages identify prototype content. The synthetic inquiry generates a local preview without handoff, submission or persistence. Production returns 404 for the fixture.
+- [ ] Verify the final apartment inquiry flow with approved records and destination before enabling live handoff.
+- [x] Inspect local response headers, robots meta and robots.txt. Both artifacts exposed no sitemap.
+- [ ] Repeat host and HTML indexing checks on the deployed preview aliases. Require deployment protection when a preview includes confidential material.
+- [x] Markdown and MDX draft fixtures and unknown slugs return HTTP 404. Generated output omits draft records, derived taxonomy and the draft-only attachment. The production build also excluded existing unverified starter records.
+- [x] Verify apartment schema, draft and demo isolation, and direct URLs using the synthetic collection. Strict content rejects invalid duration, duplicate slugs and missing photos.
+- [ ] Verify listing, related units, metadata and direct URLs against owner-approved inventory.
 
 ## Design and journey acceptance
 
 - [ ] Confirm a named unit, pricing basis and supported terms are understandable before inquiry. Keyboard and touch can reach the form from its listing.
-- [ ] Verify 320, 390, 768 and 1440px, dark default, persisted light theme, 200% zoom, reduced motion, gallery crops, long labels, error/empty states and unobscured focus. Record reviewed screenshot baselines.
+- [x] Verify prototype rendering at 320, 390, 768 and 1440px in both themes. Record screenshot evidence, dark default, persistent light, keyboard focus and reduced motion settings.
+- [ ] Verify the final content at 200% zoom, including approved photo crops, longer localized copy, validation and empty states, and unobscured focus.
 - [ ] Playwright Test checks known options, dates, occupancy, duration, Unicode and encoding. Inspect an intercepted approved live handoff without sending a message. No PII in app storage, logs or analytics.
-- [ ] Run axe and manual keyboard/contrast checks. Record console, hydration and failed resource requests. Resolve serious issues before release.
+- [x] The synthetic inquiry, apartment listing and apartment detail passed the automated axe check in both themes at 390px.
+- [ ] Run axe and manual keyboard/contrast checks across the final website. Record console, hydration and failed resource requests. Resolve serious issues before release.
 - [ ] Record production mobile performance trace, image dimensions/sizes, font delivery and repeatable lab baseline. Record field CWV only when sufficient traffic exists.
 
 ## Official launch

@@ -1,19 +1,25 @@
 import Link from 'next/link'
 
-import { posts } from '#velite'
+import { publishedPosts } from '@/lib/content'
+import { getSitePolicy } from '@/lib/site-policy'
 
 export default function Home() {
   return (
-    <div className="prose dark:prose-invert">
-      {posts.map(post => (
-        <article key={post.slug} className={post.featured ? 'bg-slate-300' : ''}>
-          <Link href={`/posts/${post.slug}`}>
-            <h2>{post.title}</h2>
-          </Link>
-          <p>{post.excerpt}</p>
-          <p>{post.tags.join(', ')}</p>
-        </article>
-      ))}
-    </div>
+    <section className="content-stack">
+      <h1 className="page-heading">{getSitePolicy().mode === 'prototype' ? 'Sample content' : 'Lunar Property'}</h1>
+      {publishedPosts.length > 0 && (
+        <ul className="card-list">
+          {publishedPosts.map(post => (
+            <li className="editorial-card" key={post.slug}>
+              <div className="card-copy">
+                <h2><Link href={post.permalink}>{post.title}</Link></h2>
+                {(post.description || post.excerpt) && <p className="muted">{post.description || post.excerpt}</p>}
+                {post.tags.length > 0 && <p className="muted">{post.tags.join(', ')}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

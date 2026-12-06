@@ -18,13 +18,13 @@ Lead with real property photography, a precise unit name and one clear inquiry a
 | Success | #4FA37A | #2E7D59 |
 | Warning / error / info | #D99A3D / #D9534F / #6E9BD1 | Same source swatches, pair with readable text |
 
-Proposed accessible roles preserve the source swatches. Dark ink on gold gives 10.53:1 in dark theme and 5.69:1 on the default light CTA. Light-theme gold text on canvas gives only 3.18:1. Use #765A28 for normal-size linked text (5.89:1) and underline it. For a light-theme filled hover using #8C6D30, white text gives 4.83:1. These are calculated solid-color pairs. Check overlays, focus rings, borders, disabled states and actual text sizes in the rendered UI. Status color accompanies a text label and never represents live inventory.
+The semantic CSS variables in `app/globals.css` preserve the source swatches. Dark ink on gold gives 10.53:1 in dark theme and 5.69:1 on the default light CTA. Light-theme gold text on canvas gives only 3.18:1. Use #765A28 for normal-size linked text (5.89:1) and underline it. For a light-theme filled hover using #8C6D30, white text gives 4.83:1. These are calculated solid-color pairs. Check overlays, focus rings, borders, disabled states and actual text sizes in the rendered UI. Status color accompanies a text label and never represents live inventory.
 
-## Proposed scales
+## Implemented scales
 
-| Element | Starting specification |
+| Element | Specification |
 |---|---|
-| Type | Cormorant Garamond headings, DM Sans body. PDF alternatives are Playfair Display and Inter. Display 44–80px, section 32–48px, unit heading 24–32px, body 16–18px at 1.5 line height, compact labels 14px. Use rem units and verify zoom. |
+| Type | Cormorant Garamond headings and DM Sans body. Self-hosted Latin variable WOFF2 files cover weights 400?700 and use font-display swap. Display 44–80px, section 32–48px, unit heading 24–32px, body 16–18px at 1.5 line height, compact labels 14px. Use rem units and verify zoom. |
 | Space | 4, 8, 12, 16, 24, 32, 48, 64, 96 and 144px. Gutters 20/32/48px. Reading measure about 65 characters. Maximum composition width 1440px. |
 | Layout | Single readable column on narrow screens. Expand facts and gallery when the content fits. At wide sizes pair one dominant photo with two supporting images. Preserve the DOM reading order. |
 | Controls | 1px visible boundary where required, 2–4px corners, proposed touch area 44px. Let date controls and long rental options wrap. Keep labels visible above fields. |
@@ -36,3 +36,12 @@ Default to dark on first visit, preserve a user's explicit light choice and give
 Each unit shows identity, supported duration, capacity and pricing basis before the form. Active, hover, focus, selected, invalid, empty and prototype-disabled states need distinct cues. Attach errors to fields, retain entries after validation and explain when a prototype cannot open WhatsApp. Use a plain empty state when no unit is eligible.
 
 Use licensed room, building and amenity photos with dimensions, intentional focal points and truthful color. Mild warm grading can connect images across a spread. Avoid aggressive cropping, heavy overlays that conceal room detail, artificial ratings, decorative dashboards, repeated promo cards and oversized heroes that hide the offerings. Verify both themes at 320, 390, 768 and 1440px, 200% zoom, keyboard and reduced motion before accepting UI. The proposed scales require a real unit and representative Indonesian copy for approval.
+
+
+### Component usage
+
+- The shell provides a skip link, typographic Lunar Property lockup, primary navigation and footer. The prototype badge identifies the sample routes. The shipped wordmark text uses the approved font direction while original artwork and rights await owner delivery.
+- Use `button` and `button--primary` for native actions or navigation styled as a button. Use `text-link` for prose navigation, `field` and `field-control` for labeled controls, and `badge` for short factual labels. `editorial-card` provides a bordered surface with a split variant. Control borders, focus, error and disabled states have independent roles.
+- The responsive shell uses 20, 32 and 48px gutters. A 7:5 editorial grid starts at 896px. The media gallery gives the first image the full gallery width and arranges subsequent images in two columns at wider widths. The detail page uses a small, captioned sample swatch. `MediaFigure` preserves approved alt and caption text and reserves a 4:3 frame for real media. Art-direct the crop against the licensed property photography before launch.
+
+Font source and license files are retained with the assets. [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) ? [Cormorant OFL](public/fonts/cormorant-garamond-OFL.txt) ? [DM Sans](https://fonts.google.com/specimen/DM+Sans) ? [DM Sans OFL](public/fonts/dm-sans-OFL.txt)

@@ -5,6 +5,9 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+.playwright-cli/
 
 # next.js
 /.next/
@@ -56,3 +59,6 @@ next-env.d.ts
 !/.agents/skills/lunar-design-review/SKILL.md
 !/.agents/skills/lunar-release-check/SKILL.md
 !/.agents/skills/lunar-seo-review/SKILL.md
+
+# privat requirement
+docs/preferences/*

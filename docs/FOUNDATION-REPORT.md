@@ -113,7 +113,7 @@ Keep the existing root-level architecture. Prioritize Git-independent timestamps
 
 ## 16. Remaining blockers
 
-Public sharing remains blocked by absent prototype indexing and inquiry safeguards, draft isolation and the remaining release gates. Production also needs owner-approved units, assets, terms, official domain, verified destination and host-level evidence. The authoritative Git history is still unavailable.
+Local prototype indexing, inquiry and draft gates passed. Public sharing still requires authoritative source history and evidence from the actual preview aliases and release environment. Production also needs owner-approved units, assets, terms, official domain and a verified inquiry destination.
 
 ## 17. Decisions requiring approval
 
@@ -122,7 +122,7 @@ The maintainer approved the build repair, compatible security patches and distri
 ## 18. Prioritized implementation roadmap
 
 1. **Restore the build and triage advisories.** See the [remediation results](#roadmap-step-1-remediation) for the tested builds, dependency audit and skill distribution.
-2. **Prove prototype containment.** Add a prototype-default site policy, synthetic fixture, noindex and local-only inquiry. Test preview aliases, draft exclusion, direct 404s and a no-Git clean build.
+2. **Prove prototype containment.** Local gates passed. See [prototype verification](#prototype-safety-and-quality-infrastructure) for host simulations, draft and inquiry checks and the remaining deployed-host verification.
 3. **Implement one vertical slice after approval.** With one reviewed unit or clearly labeled prototype fixture, connect landing → static detail → client-side message preview. Verify both themes and mobile interaction before expanding the catalog.
 4. **Prepare the official launch.** Verify owner records and rights, approved host, destination, SEO and quality gates, then obtain explicit release approval. Use the [readiness checklist](READINESS-CHECKLIST.md) to record evidence.
 
@@ -156,3 +156,70 @@ Final production and full pnpm audits exited 0 and reported zero known advisorie
 | Playwright production smoke | On the final clean archive build at 390 and 1440 CSS pixels, the home, About, Contact and Hello world routes returned 200, expected content rendered, and the optimized cover loaded. The missing post returned 404. No page, console or failed local request errors occurred on the successful routes. |
 | Development watch | The first cross-drive junction fixture could only verify generated JSON. With a local frozen install, Turbopack dev returned HTTP 200 for the starter home and the temporary post after creation and edit. After deletion, the post returned 404. The assertions allowed time for Turbopack to refresh after each Velite write. |
 | Git distribution and audits | The temporary index tracked exactly the four allowlisted skill files under .agents. Private probe paths stayed ignored. Both final audit scopes exited 0. The final lockfile SHA-256 is `494735af225938c98a1f49273873026238f79320eafa7a42f374e2c9a511a537`. |
+
+
+## Prototype safety and quality infrastructure
+
+Verified on 6 December 2026 in the relocated `template-nextjs-16` folder. Its original lockfile matched the recorded remediation digest. A frozen install, strict content generation, typecheck, production build and full dependency audit passed before changes. The authoritative Git repository was still unavailable.
+
+Mode defaults to prototype, including invalid settings and non-production Vercel targets. The default artifact sends noindex in HTML and response headers. With production settings, every other hostname still receives the noindex header. The exact synthetic canonical hostname bypassed that header locally. Its starter HTML still carries noindex because there are zero verified production records. Crawlers can read the directives because robots.txt permits crawling, and the starter exposes no sitemap.
+
+Velite checks page and post eligibility before compiling text or copying assets. Drafts are excluded in both modes. Production also excludes unverified records. The previous configuration reproduced a draft leak into generated posts. Regression tests now cover Markdown and MDX drafts, the generated taxonomy, a draft-only attachment, listing visibility, and HTTP 404 responses for direct draft and unknown-slug requests. The synthetic inquiry renders in prototype only and keeps its text in browser memory.
+
+| Gate | Observed result |
+|---|---|
+| Strict content and typecheck | Passed. The prototype compiled both existing starter posts and excluded draft fixtures. |
+| ESLint | Passed with ESLint 10.16.0, TypeScript ESLint 8.74.0 and the Next 16.4.6 Core Web Vitals plugin. The broader preset was replaced because some of its peers require ESLint 9. |
+| Prototype Playwright run | 8 passed, 1 production-only test skipped. A production build of the prototype returned noindex and served the expected starter routes. The inquiry created no submission, outbound request, popup or stored sample text. axe-core reported zero violations on the tested inquiry screen against the selected WCAG 2.x A/AA rules. |
+| Production-configured Playwright run | 7 passed, 2 prototype-only tests skipped. A second production build verified host-specific indexing behavior, ignored a conflicting forwarded-host header, excluded unverified and draft records, and returned 404 for the synthetic inquiry and unknown slugs. Both runs used Playwright Test 1.65.2 and existing Chrome. |
+| Dependency audit | Both production and full audits exited 0 with zero known advisories. The installed axe-core version is 4.14.1. Final lockfile SHA-256 is 62221274941e4c2ed47a22c496e52451dd045d97d510f0c8b82c50144f16fd90. |
+
+The host checks exercised loopback Next.js using synthetic request hosts. Vercel alias responses, authoritative history and history secret scans remain unverified. Complete owner-approved production content, real domain and recipient verification, and full accessibility and release smoke checks before publishing.
+
+
+## Apartment publishing foundation
+
+The existing lockfile matched its recorded digest. Strict content, typecheck and the production build passed before changes. Production and full audits found zero known advisories. This phase reused the mode, host headers, local inquiry preview, ESLint, Playwright and axe-core already installed.
+
+Velite now gates apartment records before compiling MDX and copying their media. Drafts stay outside both artifacts. Production excludes demos and unverified records and requires a structurally valid, owner-approved recipient setting. A single generated collection supplies the plain listing, static detail routes and their metadata. The only shipped apartment examples are synthetic.
+
+| Check | Actual result on 6 December 2026 |
+|---|---|
+| Strict content and typecheck, ESLint | Passed. The lockfile and dependency versions were unchanged. |
+| Production-configured Playwright build | 11 passed, 2 prototype-only checks skipped. Temporary and alternate hosts kept noindex. Demo, draft, unknown apartment and inquiry fixture URLs returned 404. |
+| Prototype Playwright build | 12 passed, 1 production-only check skipped. The labeled demo rendered, draft and unknown URLs returned 404, and the draft photo was absent from generated assets. The inquiry text stayed local. Axe reported zero violations on the inquiry, apartment listing and apartment detail under the selected WCAG 2.x A/AA rules. |
+| Isolated strict Velite probes | No production apartment was emitted without a recipient. With a synthetic recipient, Velite exported the verified synthetic apartment and omitted the recipient from JSON. Invalid duration, a duplicate slug and a missing local photo each failed the strict build. |
+
+Changed code lives in `velite.config.ts`, `lib/apartment-schema.ts`, `lib/site-policy.ts`, `lib/content.ts`, `app/layout.tsx` and the two `app/apartemen` routes. Added synthetic MDX and PNG fixtures under `content/apartments`. Regression changes are in `playwright.config.ts` and the apartment schema, apartment routes and prototype specs.
+
+The foundation is ready for the approved vertical slice. Actual publication still requires authoritative Git history and secret scans, owner-verified inventory and photo rights, a verified WhatsApp recipient and official domain, and checks against the actual deployment aliases. Live handoff and full-site design, usability and performance checks remain later release gates.
+
+
+## Phase 04 design system
+
+The source PDF and existing design contract supply the palette, type and restrained editorial direction. The shared shell and existing sample routes now use semantic colors, portrait and landscape layout foundations, visible focus, 44px controls, and self-hosted Cormorant Garamond and DM Sans. The brand treatment uses text while original logo files and their rights await approval. The prototype uses the existing synthetic apartment and image.
+
+The baseline followed the OS theme and its compact header split the inquiry label mid-word. The current design starts dark, persists a keyboard-selected light theme, and fits the four prototype navigation labels on one row at 320px. The inquiry regression exposed unrelated Contact media prefetching. The two editorial sample links now load on navigation, and the existing inquiry safety assertions pass.
+
+| Check | Result on 6 December 2026 |
+|---|---|
+| Lint, typecheck and production builds | Passed. Both build modes retained the current publication rules and indexing guards. No package or lockfile changes. |
+| Production-configured Playwright | 12 passed, 2 prototype-only checks skipped. |
+| Prototype Playwright | 13 passed, 1 production-only check skipped. Covered keyboard skip and theme controls, persisted light preference, and local-only inquiry behavior. |
+| axe-core | Zero violations in the selected WCAG checks on the inquiry, listing and sample detail at 390px in both themes. |
+| Playwright CLI | Captured the sample detail at 320, 390, 768 and 1440 CSS pixels in both themes, with two additional screenshots of the listing and the inquiry preview. Both local fonts and the sample image loaded. No horizontal overflow, console errors or failed local response status occurred in the captured routes. |
+| Chrome DevTools | Independently inspected the eight viewport and theme combinations. Navigation stayed on one row at 320px. Navigation and theme targets were 44px. Computed transitions were zero with reduced motion. The accessibility tree exposed the skip link, landmarks, pressed theme state and labeled sample image. |
+| Mobile Lighthouse snapshot | The final synthetic apartment report scored 100 for accessibility with no failed audits. The sample description cleared the initial metadata finding. |
+
+| Viewport | Dark | Light |
+|---|---|---|
+| 320px | [Dark](evidence/phase-04/320-dark.png) | [Light](evidence/phase-04/320-light.png) |
+| 390px | [Dark](evidence/phase-04/390-dark.png) | [Light](evidence/phase-04/390-light.png) |
+| 768px | [Dark](evidence/phase-04/768-dark.png) | [Light](evidence/phase-04/768-light.png) |
+| 1440px | [Dark](evidence/phase-04/1440-dark.png) | [Light](evidence/phase-04/1440-light.png) |
+
+Additional captures include the [listing](evidence/phase-04/catalog-1440-dark.png) and [local inquiry preview](evidence/phase-04/inquiry-390-light.png).
+
+Changed files include `app/globals.css`, the root layout and existing homepage, MDX page, post, apartment and prototype inquiry templates, `components/mode-toggle.tsx`, `components/callout.tsx` and `components/media-figure.tsx`. The About and Contact sample MDX headings and image alt handling were aligned with the new shell. The synthetic apartment MDX uses its existing sample copy for the meta description. Assets include two WOFF2 files with their license notices. Regression changes are in `tests/design-system.spec.ts` and `tests/prototype.spec.ts`. Documentation changes are in DESIGN.md, this report and the readiness checklist.
+
+The Impeccable launcher could not initialize its engine cache. Review used its written guidance, the source PDF, the Web Interface Guidelines and browser evidence. The local design system is ready for the next approved product slice. Final logo and property assets, localized production copy, owner content approvals, authoritative Git and secret history, and deployed-host checks remain release gates.
