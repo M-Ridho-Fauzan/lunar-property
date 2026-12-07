@@ -9,3 +9,5 @@ Read docs/CONTENT.md and the corresponding owner questions. Inspect velite.confi
 3. Run the repository content and build commands. Check the emitted record and referenced assets. Verify the direct URL of an excluded record returns 404 in production mode, including when a visitor types the URL.
 
 Report the command results, evidence for public fields and any unresolved publication blocker. Only trusted authors may provide MDX. A generated page alone cannot verify a rate, address or image licence.
+
+Follow the [project image sourcing and generation policy](../../../AGENTS.md#image-sourcing-and-generation) when preparing or reviewing visual assets. Verify fixture labels and real-unit photo provenance.

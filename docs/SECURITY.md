@@ -11,3 +11,14 @@ The content timestamp now comes from frontmatter. See the [remediation audit](FO
 | Secrets and settings | Inspect config by allowlisted field name. Keep OAuth, tokens and private env values out of docs, commits, command output and public bundles. Root ignore rules cover local environment files, .codex, .aws and private agent files. Review any already-tracked settings in the authoritative checkout. |
 
 Audit output is a dependency inventory signal. Applicability and fixed versions require advisory-by-advisory triage before a public deployment. Local secret-pattern inspection cannot cover history, high-entropy secrets or service-side settings. Use a maintained redacting scanner after approval. Security review for this foundation used source inspection and advisory lookup. Active penetration workflows are unnecessary for these controls.
+
+## Private requirement PDFs
+
+On 7 December 2026, an unauthenticated GitHub repository metadata request returned HTTP 200 and public visibility. Git tracks both files under `docs/preferences/` from the initial commit `00b29e2`. The current ignore rule matches the paths. The web build keeps them outside public assets, but anyone with repository access can read tracked files and earlier commits.
+
+1. The maintainer should review distribution rights and audience with the owner now. If public distribution is unauthorized, prioritize an approved switch to private and review collaborators, forks, artifacts, existing downloads and shares. Visibility changes cannot recall existing copies.
+2. After approval, retain the originals in access-controlled storage and untrack the PDFs from the current tree while keeping the local files and ignore rule. The PDFs would disappear from the latest working tree. A full clone would still include their historical blobs.
+3. If the owner requires removal from reachable history, plan that separately with the maintainer. Preserve an access-controlled backup, coordinate a push freeze and collaborator re-clones, address forks/cached references with their owners or GitHub Support where applicable, and verify every branch and tag. Rotate any actual exposed credentials if later identified. Use redacted secret scanning on the current tree and history before sharing.
+4. Recheck anonymous access and the final tracked tree after the approved remediation. This review made no access, index or history changes.
+
+[GitHub guidance on removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)

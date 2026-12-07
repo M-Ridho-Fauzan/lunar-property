@@ -9,3 +9,5 @@ Read PRODUCT.md and DESIGN.md. Identify the affected route, component, viewport 
 3. Compare against approved visual references and the component states in DESIGN.md. Use computed contrast or axe when available. Report reproducible findings with affected state and impact.
 
 Accept when the visitor can identify the offering and reach the inquiry by keyboard and touch without overlap, illegible text or hidden focus. If the page cannot render, identify the blocking command and limit conclusions to source inspection. This review does not approve photos or publication.
+
+Follow the [project image sourcing and generation policy](../../../AGENTS.md#image-sourcing-and-generation) when preparing or reviewing visual assets. Verify fixture labels and real-unit photo provenance.

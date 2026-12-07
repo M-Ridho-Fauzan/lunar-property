@@ -45,3 +45,18 @@ Use licensed room, building and amenity photos with dimensions, intentional foca
 - The responsive shell uses 20, 32 and 48px gutters. A 7:5 editorial grid starts at 896px. The media gallery gives the first image the full gallery width and arranges subsequent images in two columns at wider widths. The detail gallery uses a captioned interior study for the synthetic apartment. The landing and catalog share a 3:2 cover and the same Velite-backed offering summary. `MediaFigure` preserves the image description and credit. The homepage keeps the illustrated moonlit façade dark in both themes. Art-direct the crop against the licensed property photography before launch.
 
 Font source and license files are retained with the assets. [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) ? [Cormorant OFL](public/fonts/cormorant-garamond-OFL.txt) ? [DM Sans](https://fonts.google.com/specimen/DM+Sans) ? [DM Sans OFL](public/fonts/dm-sans-OFL.txt)
+
+## Motion in the apartment journey
+
+Use CSS for these interactions. Keep the first rendered frame readable and the preloaded hero image stationary at full opacity. The existing theme toggle and local inquiry preview are the only interactive code these effects need.
+
+| Moment | Treatment |
+|---|---|
+| Landing | Headline settles upward by 8px over 560ms. Intro copy follows one 65ms beat later. Both start at full opacity. Keep the CTA available throughout. |
+| Editorial section and navigation | A short champagne rule extends as the featured heading enters the viewport in browsers with view timelines. A newly mounted catalog or detail heading settles on entry. Navigation links draw an underline on hover and keyboard focus. |
+| Offering and CTA | Fine-pointer hover or keyboard focus enlarges the cover to 1.025 inside its reserved frame. CTA arrows travel 0.2rem on intent. Touch gets press feedback without a hover prerequisite. |
+| Theme and inquiry | Apply the new palette immediately to keep text readable. The focused theme control turns its incoming icon. The local message preview uses a 360ms reveal. |
+
+Use `--motion-feedback` (180ms) for control feedback, `--motion-entrance` (560ms) for a single editorial entrance and `--motion-beat` (65ms) for the second element only. `--ease-settle` starts quickly and settles without overshoot. Restrict moving elements to transforms and opacity. Keep links, hit areas, image dimensions and focus outlines stable. Avoid exit delays or repeated staggered lists. Scroll position stays under visitor control.
+
+With reduced motion, render the final composition immediately. Show the focus ring and the active theme state without movement. Unsupported scroll timelines keep the existing divider. Verify motion in both themes by keyboard, mouse and touch, including a visit with JavaScript disabled.

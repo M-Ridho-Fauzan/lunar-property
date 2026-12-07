@@ -1,27 +1,78 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from "@playwright/test";
 
-test('dark is the default and a keyboard-selected light theme persists', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
-  await page.goto('/')
-  const root = page.locator('html')
-  await expect(root).toHaveClass(/\bdark\b/)
+test("dark is the default and a keyboard-selected light theme persists", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveClass(/\bdark\b/);
 
-  const skip = page.getByRole('link', { name: 'Skip to content' })
-  await page.keyboard.press('Tab')
-  await expect(skip).toBeFocused()
-  await page.keyboard.press('Enter')
-  await expect(page.getByRole('main')).toBeFocused()
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await page.keyboard.press("Tab");
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
 
-  const theme = page.getByRole('button', { name: 'Light theme' })
-  await expect(theme).toHaveAttribute('aria-pressed', 'false')
-  await theme.focus()
-  await page.keyboard.press('Space')
-  await expect(root).toHaveClass(/\blight\b/)
-  await expect(theme).toHaveAttribute('aria-pressed', 'true')
+  const theme = page.getByRole("button", { name: "Light theme" });
+  await expect(theme).toHaveAttribute("aria-pressed", "false");
+  await theme.focus();
+  await page.keyboard.press("Space");
+  await expect(root).toHaveClass(/\blight\b/);
+  await expect(theme).toHaveAttribute("aria-pressed", "true");
 
-  await page.reload()
-  await expect(root).toHaveClass(/\blight\b/)
-  await expect(theme).toHaveAttribute('aria-pressed', 'true')
-  await theme.press('Space')
-  await expect(root).toHaveClass(/\bdark\b/)
-})
+  await page.reload();
+  await expect(root).toHaveClass(/\blight\b/);
+  await expect(theme).toHaveAttribute("aria-pressed", "true");
+  await theme.press("Space");
+  await expect(root).toHaveClass(/\bdark\b/);
+});
+
+test("the static landing and catalog keep their content and links with JavaScript disabled", async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".hero-art")).toHaveCSS("opacity", "1");
+    if (process.env.LUNAR_TEST_PRODUCTION !== "1") {
+      await page.getByRole("link", { name: "Explore apartments" }).click();
+      await expect(page).toHaveURL(/\/apartemen$/);
+      await expect(page.locator("h1")).toBeVisible();
+      await expect(page.locator(".offering a")).toHaveAttribute(
+        "href",
+        "/apartemen/sample-apartment",
+      );
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test("motion follows the visitor preference and keeps the hero artwork stationary", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator(".hero-copy h1")).toHaveCSS(
+    "animation-name",
+    "editorial-arrival",
+  );
+  await expect(page.locator(".hero-art")).toHaveCSS("transform", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".hero-copy h1")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.locator(".hero-copy p")).toHaveCSS("animation-delay", "0s");
+  await expect(page.locator(".theme-control")).toHaveCSS(
+    "transition-duration",
+    /^0s(, 0s)*$/,
+  );
+});

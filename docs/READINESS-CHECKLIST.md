@@ -14,7 +14,7 @@ Baseline and roadmap step 1 recorded 5 December 2026. Local prototype safety and
 
 - [x] Maintainer approves build repair, dependency remediation and distribution of the four reviewed skills.
 - [x] Verified the authoritative checkout, tracked settings, four distributed skills and two-commit history. Local `main`, `origin/main` and live `origin` matched `f4f2432` on 6 December 2026.
-- [ ] Review repository access and private-source handling. Both requirement PDFs are tracked in the handoff commit despite the ignore rule.
+- [ ] Owner and maintainer to approve private-source containment. Anonymous GitHub metadata confirmed public visibility on 7 December 2026. Both PDFs are tracked from the initial commit. See the [remediation options](SECURITY.md#private-requirement-pdfs).
 - [x] Clean frozen installs, typecheck and production builds passed with and without Git metadata in paths containing spaces. Generated timestamps and image metadata matched expectations. Invalid content stopped compilation.
 - [x] Velite dev watch reflected a post creation, edit and deletion in generated JSON and the corresponding dev route.
 - [x] A production browser smoke passed at 390px and 1440px, including the optimized cover and missing-route 404.
@@ -34,6 +34,10 @@ Baseline and roadmap step 1 recorded 5 December 2026. Local prototype safety and
 
 - [x] Verified the landing and catalog use eligible inventory, show location, capacity and rental terms, and link to the unit. The demo inquiry previews the named apartment locally. The production-configured empty homepage and catalog 404 passed.
 - [x] Ran strict content, lint, typecheck, both builds and both Playwright suites. Verified raw local noindex directives and apartment links. Inspected both pages with Playwright CLI and Chrome DevTools in both themes at four widths. See the [results and 16 screenshots](FOUNDATION-REPORT.md#phase-05-landing-page-and-apartment-catalog).
+
+## Phase 05.1 local motion acceptance
+
+- [x] Verified static and reduced-motion rendering, keyboard and touch feedback, both themes, mobile/tablet/desktop behavior and the local performance comparison. Prototype and production-configured build suites passed. [Measurements and captures](FOUNDATION-REPORT.md#phase-051-motion-design-and-visual-refinement)
 
 ## Design and journey acceptance
 

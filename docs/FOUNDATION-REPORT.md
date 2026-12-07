@@ -253,3 +253,26 @@ The initial mobile caption overlapped the moon, and the desktop crop clipped its
 | 1440px | [Dark](evidence/phase-05/home-1440-dark.png) · [Light](evidence/phase-05/home-1440-light.png) | [Dark](evidence/phase-05/catalog-1440-dark.png) · [Light](evidence/phase-05/catalog-1440-light.png) |
 
 Public release still requires private-source review and redacted secret scans, owner-approved inventory, asset rights and terms, a verified recipient and official origin, final localized accessibility and performance acceptance, and deployed-host checks. Phase 05 ran on loopback only.
+
+## Phase 05.1 motion design and visual refinement
+
+**7 December 2026 · local working tree based on `c366bf9` · Chrome on loopback**
+
+Before editing, Playwright CLI and Chrome DevTools inspected the Phase 05 homepage and catalog. The heading and cover stayed stationary on entry and focus, while navigation and button feedback mostly changed color. A 390px homepage reload trace also measured 0.1333 CLS. Delaying the local fonts reproduced a 26px masthead height change at an effective width of 375px when the prototype badge wrapped.
+
+The implementation uses CSS entrances, a two-step hero stagger, a native scroll-driven accent rule, cover and arrow feedback for apartment links, a navigation underline and a short theme-icon turn. The palette switches immediately for readability. The LCP image stays fully visible and stationary. The layout preloads both existing local fonts and controls how the masthead wraps near the mobile breakpoint. Reused the existing images. Motion for React would add a runtime for interactions already handled by CSS. No new dependencies, client components, hydration gates or scroll listeners were introduced. [Motion timings and fallback behavior](../DESIGN.md#motion-in-the-apartment-journey)
+
+| Local gate | Result |
+|---|---|
+| `pnpm run lint` and `pnpm run typecheck` | Both exited 0. |
+| `pnpm run test:e2e` with installed Chrome | Prototype passed 16 tests with one mode-specific skip. With `LUNAR_TEST_PRODUCTION=1`, production passed 15 with two mode-specific skips. Each suite ran a strict Velite build and `pnpm run build`. |
+| Publication and static HTML | Static hero content, catalog navigation and unit anchors worked with JavaScript disabled. Prototype HTML requests returned noindex. The production suite confirmed the empty catalog and demo URLs returned 404, draft and demo assets were excluded, and the local-only inquiry safeguards passed. |
+| Accessibility and input | Zero axe violations under the selected WCAG A/AA rules across four prototype routes in both themes. Keyboard skip, focus, theme persistence and the touch journey from landing to local unit inquiry passed. |
+| Motion matrix | Playwright CLI verified 32 landing/catalog states at 320, 390, 768 and 1440px, both themes and both motion preferences. Checked full-opacity copy, stationary hero image, focus outline, cover response and viewport overflow. No reported console, page or HTTP errors. Chrome DevTools independently inspected the mobile, tablet and desktop states. |
+| Timing | Desktop headline replay produced 35 distinct transform samples, a 17ms 95th-percentile frame interval and zero intervals over 50ms. The body followed at 65ms. Pointer hover reached scale 1.025 and the accent rule reached full length on scroll. Reduced motion rendered stationary headings and zero-duration cover feedback. |
+| Load performance | Same 390×844 Chrome viewport on loopback, unthrottled, one warm-up and five measured navigations per route and build. Median LCP was 108 → 100ms on home and 80 → 76ms on catalog. All ten final samples recorded zero CLS. Encoded CSS grew by 756 bytes (7,733 → 8,489). Encoded static JS held at 146,350 bytes on home and 152,286 on catalog. |
+| Separate DevTools reload trace | At 390px and 1× CPU, homepage LCP was 449 → 251ms and CLS went from 0.1333 to 0.00. These local observations do not establish a field improvement. |
+
+[Desktop catalog keyboard focus](evidence/phase-05-1/catalog-focus.png) · [Mobile landing with reduced motion](evidence/phase-05-1/home-reduced.png)
+
+The Impeccable executable could not initialize its external engine cache. Review used its written guidance and the running pages. The permanent image-sourcing policy now lives in AGENTS.md and is linked from the Lunar design, content and release skills. An unauthenticated GitHub metadata check confirmed public visibility. Both requirement PDFs are tracked from the initial commit. The proposed containment and historical remediation steps require maintainer approval. [Private-source review](SECURITY.md#private-requirement-pdfs)
