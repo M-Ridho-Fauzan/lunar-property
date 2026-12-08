@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ModeToggle } from "../mode-toggle";
 import { getPageBySlug } from "@/lib/content";
 
-export function SiteHeader({
+export default function SiteHeader({
   policy,
   publishedApart,
 }: {
@@ -11,7 +11,7 @@ export function SiteHeader({
 }) {
   return (
     <header
-      className="site-header w-full flex justify-center sticky top-0 z-999"
+      className="site-header w-full flex justify-center sticky top-0 z-10"
       id="top"
     >
       <div className="masthead site-width">

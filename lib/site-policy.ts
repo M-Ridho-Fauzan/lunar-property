@@ -37,5 +37,24 @@ export function isApartmentPublishable(
   recipient: string | undefined
 ) {
   return isPublishable(entry, mode) &&
-    (mode === 'prototype' || /^[1-9]\d{6,14}$/.test(recipient ?? ''))
+    (mode === 'prototype' || isInternationalRecipient(recipient))
+}
+
+export type InquiryDestination = { origin: string; recipient: string }
+
+function isInternationalRecipient(recipient: string | undefined): recipient is string {
+  return typeof recipient === 'string' && /^[1-9]\d{6,14}$/.test(recipient)
+}
+
+// Published production records have already passed isApartmentPublishable in Velite.
+export function getPublishedApartmentInquiryDestination(
+  entry: Pick<PublicationFlags, 'demo'>,
+  policy: SitePolicy,
+  env: Readonly<Record<string, string | undefined>> = process.env
+): InquiryDestination | null {
+  const recipient = env.APARTMENT_WHATSAPP_RECIPIENT
+  if (policy.mode !== 'production' || entry.demo || env.APARTMENT_WHATSAPP_VERIFIED !== '1' ||
+      !isInternationalRecipient(recipient)) return null
+
+  return { origin: policy.origin, recipient }
 }

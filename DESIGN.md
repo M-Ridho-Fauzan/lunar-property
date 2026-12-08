@@ -48,7 +48,7 @@ Font source and license files are retained with the assets. [Cormorant Garamond]
 
 ## Motion in the apartment journey
 
-Use CSS for these interactions. Keep the first rendered frame readable and the preloaded hero image stationary at full opacity. The existing theme toggle and local inquiry preview are the only interactive code these effects need.
+Use CSS for these interactions. Keep the first rendered frame readable and the preloaded hero image stationary at full opacity. The theme toggle and formatted inquiry preview use local state.
 
 | Moment | Treatment |
 |---|---|
@@ -60,3 +60,9 @@ Use CSS for these interactions. Keep the first rendered frame readable and the p
 Use `--motion-feedback` (180ms) for control feedback, `--motion-entrance` (560ms) for a single editorial entrance and `--motion-beat` (65ms) for the second element only. `--ease-settle` starts quickly and settles without overshoot. Restrict moving elements to transforms and opacity. Keep links, hit areas, image dimensions and focus outlines stable. Avoid exit delays or repeated staggered lists. Scroll position stays under visitor control.
 
 With reduced motion, render the final composition immediately. Show the focus ring and the active theme state without movement. Unsupported scroll timelines keep the existing divider. Verify motion in both themes by keyboard, mouse and touch, including a visit with JavaScript disabled.
+
+## Apartment detail and inquiry
+
+Pair the introduction and unit facts with a dominant gallery image on desktop. On smaller screens, place the gallery after the heading and stack the facts and form. Supporting images use two columns from 576px. Preserve alternative text and image credits. Render facilities and optional address only when supplied by Velite.
+
+The floating CTA opens the unit disclosure and yields to the form while it is open. The shadcn/ui Native Select uses Tabler and the existing Lunar field, border and focus tokens. Errors sit beside the relevant fields, with focus sent to the first invalid field. Editing invalidates the previous message preview. At high zoom, the masthead layout follows its available inline width so the wordmark and theme control can stay clear of each other.

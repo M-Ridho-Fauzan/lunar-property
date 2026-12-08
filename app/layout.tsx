@@ -9,7 +9,9 @@ import {
 import { getSitePolicy } from "@/lib/site-policy";
 
 import "./globals.css";
-import { SiteHeader } from "@/components/layout/site-header";
+import { siteConfig } from "@/lib/site-config";
+import { SiteFooter } from "@/components/layout/site-footer";
+import SiteHeader from "@/components/layout/site-header";
 
 const policy = getSitePolicy();
 const noindex =
@@ -19,7 +21,7 @@ const noindex =
     !publishedApartments.length);
 
 export const metadata: Metadata = {
-  title: "Lunar Property",
+  title: siteConfig.name,
   ...(noindex && { robots: { index: false } }),
 };
 
@@ -69,14 +71,7 @@ export default function RootLayout({
           >
             {children}
           </main>
-          <footer className="site-footer">
-            <div className="site-width footer-row">
-              <span>Lunar Property</span>
-              <a className="text-link" href="#top">
-                Back to top
-              </a>
-            </div>
-          </footer>
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>

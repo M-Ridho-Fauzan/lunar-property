@@ -10,7 +10,9 @@ The local implementation validates site mode at build time. A live Lunar deploym
 
 The default is prototype even in a Next.js production build. Opt in with `SITE_MODE=production` and an owner-approved `SITE_ORIGIN` containing a bare HTTPS custom-domain origin. Missing or invalid settings select prototype. A Vercel deployment also requires the production target. Use the Vercel system environment variables and keep production settings scoped to that target.
 
-Prototype HTML carries a robots meta directive and all prototype responses carry `X-Robots-Tag: noindex`. A production artifact applies the same header to every incoming host except the exact configured hostname. The starter remains noindex on the canonical hostname while it has zero verified records. The synthetic inquiry route exists in prototype and only previews the text locally. The current build has no live inquiry transport.
+Prototype HTML carries a robots meta directive and all prototype responses carry `X-Robots-Tag: noindex`. A production artifact applies the same header to every incoming host except the exact configured hostname. The starter remains noindex on the canonical hostname while it has zero verified records. The synthetic inquiry route exists in prototype and only previews the text locally.
+
+Set `APARTMENT_WHATSAPP_RECIPIENT` to the approved international digits after the operator confirms the account. Set `APARTMENT_WHATSAPP_VERIFIED=1` only after recording that confirmation. Keep both build settings scoped to the approved production target and rebuild if either changes. The visitor gets a link after validating and reviewing the local preview on the exact approved HTTPS origin. The visitor presses Send in WhatsApp. Other origins and unconfirmed contact settings give a local preview. [WhatsApp click to chat](https://faq.whatsapp.com/5913398998672934/)
 
 Both rules and content are generated at build time. Make mode or hostname changes with a rebuild. Validate the official alias, each temporary alias and the generated Vercel URL using actual responses before publishing. Public noindex is an indexing control. Use deployment protection for private material.
 

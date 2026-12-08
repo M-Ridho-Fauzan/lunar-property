@@ -4,7 +4,7 @@ Velite supports pages, posts, options, categories and tags. Pages and posts shar
 
 Add apartment MDX under `content/apartments/<slug>/index.mdx`. Store referenced photos alongside the record or in its subfolders. The collection feeds `/apartemen` and `/apartemen/<slug>`. The sample studio uses a labeled AI-generated interior study. The excluded draft uses a color square. The six offerings from the owner PDF still require verification.
 
-Use `draft: true` to keep incomplete work outside generated records and public media in both modes. Mark synthetic records `demo: true`. Even if someone sets `verified: true` on a demo, production excludes it. Production requires `verified: true`, an eligible site mode and an owner-approved global `APARTMENT_WHATSAPP_RECIPIENT` set at build time as 7?15 international digits without a plus sign. The recipient stays outside Velite output and there is no live handoff in this phase.
+Use `draft: true` to keep incomplete work outside generated records and public media in both modes. Mark synthetic records `demo: true`. Even if someone sets `verified: true` on a demo, production excludes it. Production requires `verified: true`, an eligible site mode and an owner-approved global `APARTMENT_WHATSAPP_RECIPIENT` set at build time as 7–15 international digits without a plus sign. The recipient stays outside Velite output. The [deployment policy](DEPLOYMENT.md) describes the separate handoff gate.
 
 | Field group | Publishing rule |
 |---|---|

@@ -276,3 +276,27 @@ The implementation uses CSS entrances, a two-step hero stagger, a native scroll-
 [Desktop catalog keyboard focus](evidence/phase-05-1/catalog-focus.png) · [Mobile landing with reduced motion](evidence/phase-05-1/home-reduced.png)
 
 The Impeccable executable could not initialize its external engine cache. Review used its written guidance and the running pages. The permanent image-sourcing policy now lives in AGENTS.md and is linked from the Lunar design, content and release skills. An unauthenticated GitHub metadata check confirmed public visibility. Both requirement PDFs are tracked from the initial commit. The proposed containment and historical remediation steps require maintainer approval. [Private-source review](SECURITY.md#private-requirement-pdfs)
+
+## Phase 06 apartment detail and WhatsApp CTA
+
+**8 December 2026 · working tree based on `eb90bac` · Chrome on loopback**
+
+The detail pairs a responsive, captioned gallery with the Velite-backed overview, facilities and rental terms. It preserves the existing header, footer, Tabler integration, floating CTA and CSS entrances. The demo reuses its labeled illustration. The masthead now responds to its available width after the zoom check exposed an overlap.
+
+The existing installation uses Next 16.4.6, React 19.2.1, Tailwind CSS 4.3.5 and Tabler 3.55.0. Context7 and the official shadcn/ui docs informed a manual adoption of the Native Select source. The component uses local field tokens and Tabler. Phase 06 adds no dependency or starter theme. [Tailwind v4 and React 19](https://ui.shadcn.com/docs/tailwind-v4) · [Native Select source](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/native-select.tsx)
+
+The browser validates the enabled rental option, arrival against the Jakarta civil date, duration, capacity, visitor name and optional notes. Editing clears the previous preview. WhatsApp click-to-chat requires eligible published inventory, the approved HTTPS origin, international recipient digits and `APARTMENT_WHATSAPP_VERIFIED=1`. The visitor sends manually from WhatsApp. The project has no inquiry transport or storage. [Deployment and operator confirmation](DEPLOYMENT.md)
+
+| Gate | Local result |
+|---|---|
+| `pnpm run content`, `pnpm run lint`, `pnpm run typecheck` | All exited 0. The initial typecheck exposed that Velite strips verification flags after filtering. The handoff now resolves from the already eligible collection. |
+| `pnpm run test:e2e` and `LUNAR_TEST_PRODUCTION=1 pnpm run test:e2e` | Each suite ran `pnpm run build` and used installed Chrome. Prototype passed 18 with one mode-specific skip. Production configuration passed 17 with two mode-specific skips. With an empty recipient it retained its empty inventory and excluded demo and draft records. |
+| axe-core | Zero WCAG A/AA violations in the checked routes and themes at 390px, including visible errors in the apartment inquiry. |
+| Playwright CLI | Checked title, image, CTA and validation focus at 320, 390, 768 and 1440px in both themes. All states fit the viewport and date controls measured 50–54px high. A 200% CSS zoom probe with longer Indonesian labels fit the viewport. Reduced motion showed a stationary title and zero-duration preview reveal. No console, page or HTTP errors in the matrix. |
+| No JavaScript | The prototype suite opened the native inquiry disclosure and showed the JavaScript notice with the form hidden. The unit facts and navigation are server-rendered. |
+| Isolated production handoff | A frozen-lockfile copy built with synthetic inventory and a fictional recipient. Local Playwright verified three images, facilities, enabled rental options, touch, exact decoded Unicode and newlines, and local-only preview on an alternate origin. It intercepted the single canonical WhatsApp navigation before network access. Separate loopback HTTP requests verified the canonical and alternate-host headers. |
+| `pnpm audit --prod` and `pnpm audit` | Both exited 0 with zero known advisories. |
+
+[Desktop detail](evidence/phase-06/detail-1440-dark.png) · [Mobile validation](evidence/phase-06/inquiry-390-light.png) · [200% CSS zoom and reduced motion](evidence/phase-06/zoom-reduced.png)
+
+Impeccable could not initialize its external engine cache. Visual review used its written guidance and Playwright captures. The first isolated build attempts hit cross-drive module resolution and missing offline Tabler tarballs. A frozen install with the two missing tarballs completed the isolated Turbopack build. The production recipient, approved unit assets and rental terms, deployed-host checks and redacted history scan await release evidence.

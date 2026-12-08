@@ -122,6 +122,11 @@ test('axe checks the prototype inquiry and apartment routes', async ({ page }) =
       if (currentLight !== (theme === 'light')) await toggle.click()
       await expect(page.locator('html')).toHaveClass(new RegExp('(?:^| )' + theme + '(?: |$)'))
       await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') })
+      if (route === '/apartemen/sample-apartment') {
+        await page.getByRole('link', { name: 'Preview inquiry' }).click()
+        await page.getByRole('button', { name: 'Preview message' }).click()
+        await expect(page.getByLabel('Arrival date')).toHaveAttribute('aria-invalid', 'true')
+      }
       const violations = await page.evaluate(async () => {
         const result = await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
         return result.violations.map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(node => node.target) }))

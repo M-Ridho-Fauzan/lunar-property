@@ -11,6 +11,7 @@ test("dark is the default and a keyboard-selected light theme persists", async (
   const skip = page.getByRole("link", { name: "Skip to content" });
   await page.keyboard.press("Tab");
   await expect(skip).toBeFocused();
+  await skip.click({ trial: true });
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
 
@@ -49,6 +50,10 @@ test("the static landing and catalog keep their content and links with JavaScrip
         "href",
         "/apartemen/sample-apartment",
       );
+      await page.locator(".offering a").click();
+      await page.getByRole("link", { name: "Preview inquiry" }).click();
+      await expect(page.locator(".unit-inquiry noscript p")).toBeVisible();
+      await expect(page.locator(".unit-inquiry form")).toBeHidden();
     }
   } finally {
     await context.close();

@@ -39,6 +39,13 @@ Baseline and roadmap step 1 recorded 5 December 2026. Local prototype safety and
 
 - [x] Verified static and reduced-motion rendering, keyboard and touch feedback, both themes, mobile/tablet/desktop behavior and the local performance comparison. Prototype and production-configured build suites passed. [Measurements and captures](FOUNDATION-REPORT.md#phase-051-motion-design-and-visual-refinement)
 
+## Phase 06 local acceptance
+
+- [x] Verified the Velite detail and prototype inquiry by keyboard at four widths in both themes, and checked 200% CSS zoom and reduced motion. The approved inventory and asset review remain open. [Phase 06 evidence](FOUNDATION-REPORT.md#phase-06-apartment-detail-and-whatsapp-cta)
+- [x] Checked local date, rental option, duration, occupancy, Unicode encoding and stale preview behavior. The prototype exposes no WhatsApp link.
+- [x] Verified touch, multi-photo layout and facilities on isolated synthetic inventory. Intercepted the canonical WhatsApp navigation locally and confirmed the alternate origin only previews.
+- [ ] Owner and operator confirm the production origin, recipient, rental calendar and eligible inventory before enabling handoff with `APARTMENT_WHATSAPP_VERIFIED=1`.
+
 ## Design and journey acceptance
 
 - [ ] Confirm a named unit, pricing basis and supported terms are understandable before inquiry. Keyboard and touch can reach the form from its listing.
