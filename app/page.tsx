@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { ApartmentList } from '@/components/apartment-list'
+import { StaySearch } from '@/components/stay-search'
 import { publishedApartments, publishedPosts } from '@/lib/content'
 import { getSitePolicy } from '@/lib/site-policy'
 
@@ -28,6 +29,11 @@ export default function Home() {
         </div>
         <span className="hero-caption">Architectural illustration</span>
       </section>
+      {showCatalog && <StaySearch apartments={publishedApartments.map(({ title, permalink, demo, maxGuests, rentalOptions }) => ({
+        title, permalink, demo, maxGuests,
+        nightlyOptions: rentalOptions.filter(({ unit, enabled }) => unit === 'night' && enabled)
+          .map(({ minDuration, maxDuration }) => ({ minDuration, maxDuration }))
+      }))} />}
       <section className="collection" aria-labelledby="featured-title">
         <header className="collection-heading">
           <h2 id="featured-title">Featured apartments</h2>

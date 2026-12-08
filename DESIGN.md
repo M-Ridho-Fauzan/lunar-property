@@ -61,6 +61,12 @@ Use `--motion-feedback` (180ms) for control feedback, `--motion-entrance` (560ms
 
 With reduced motion, render the final composition immediately. Show the focus ring and the active theme state without movement. Unsupported scroll timelines keep the existing divider. Verify motion in both themes by keyboard, mouse and touch, including a visit with JavaScript disabled.
 
+## Homepage stay search
+
+Use a floating four-column dock at the bottom of the homepage for check-in, check-out, guests and Check availability. Show it from 1024 CSS pixels when the primary pointer supports precise hover. The dock contracts after scrolling and moves immediately with reduced motion. Open the date and guest panels on the side with more viewport room, cap their height and scroll inside the panel when needed. Opening a panel keeps the homepage scroll position. Use the same two-month date panel for both fields and underline the date being edited. Adults and children count toward the published guest capacity.
+
+Match the stay length and guest count against enabled nightly options in the published catalog. Display results on the homepage and direct visitors to the matching apartment details. The property confirms availability separately.
+
 ## Apartment detail and inquiry
 
 Pair the introduction and unit facts with a dominant gallery image on desktop. On smaller screens, place the gallery after the heading and stack the facts and form. Supporting images retain their aspect ratios in two masonry columns. The scroll area is capped at the height of two rows of 4:3 thumbnails and supports keyboard scrolling. Selecting a supporting image opens its full-size dialog. Preserve alternative text and image credits. Render facilities and optional address only when supplied by Velite.
