@@ -40,7 +40,7 @@ Use licensed room, building and amenity photos with dimensions, intentional foca
 
 ### Component usage
 
-- The shell provides a skip link, typographic Lunar Property lockup, primary navigation and footer. The prototype badge identifies the sample routes. The shipped wordmark text uses the approved font direction while original artwork and rights await owner delivery.
+- The shell provides a skip link, Lunar Property wordmark, primary navigation and footer. The header uses the supplied crop of Logo (4) as a transparent WebP and darkens it on light surfaces. The home link takes its accessible name from the site settings. The prototype badge identifies the sample routes. The browser and Apple touch icons use the moon-and-building mark from Logo (1).
 - Use `button` and `button--primary` for native actions or navigation styled as a button. Use `text-link` for prose navigation, `field` and `field-control` for labeled controls, and `badge` for short factual labels. `editorial-card` provides a bordered surface with a split variant. Control borders, focus, error and disabled states have independent roles.
 - The responsive shell uses 20, 32 and 48px gutters. A 7:5 editorial grid starts at 896px. The first detail image spans the gallery width. The landing and catalog share a 3:2 cover and the same Velite-backed offering summary. `MediaFigure` preserves the image description and credit. The homepage keeps the illustrated moonlit façade dark in both themes. Art-direct the crop against the licensed property photography before launch.
 

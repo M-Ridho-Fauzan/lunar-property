@@ -61,5 +61,6 @@ next-env.d.ts
 !/.agents/skills/lunar-seo-review/SKILL.md
 
 # privat requirement
-docs/preferences/*
+docs/preferences
 catatan.adoc
+assets-local

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import wordmark from "@/app/lunar-property-wordmark.webp";
 import { ModeToggle } from "../mode-toggle";
 import { getPageBySlug } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
@@ -10,7 +12,7 @@ export default function SiteHeader({
   policy: boolean;
   publishedApart: boolean;
 }) {
-  const { brand, navigation, routes } = siteConfig;
+  const { name, navigation, routes } = siteConfig;
   const about = getPageBySlug(navigation.about.slug);
   const contact = getPageBySlug(navigation.contact.slug);
 
@@ -22,12 +24,10 @@ export default function SiteHeader({
       <div className="masthead site-width">
         <div className="identity">
           <Link className="brand" href={routes.home} prefetch={false}>
-            <span className="brand-name">{brand.name}</span>{" "}
-            <span className="brand-detail">{brand.detail}</span>
+            <Image className="brand-logo" src={wordmark} alt={name} loading="eager" unoptimized />
           </Link>
           {policy && <span className="badge">Prototype</span>}
         </div>
-        <ModeToggle />
         <nav className="site-nav" aria-label="Primary">
           <ul>
             {publishedApart && (
@@ -60,6 +60,7 @@ export default function SiteHeader({
             )}
           </ul>
         </nav>
+        <ModeToggle />
       </div>
     </header>
   );

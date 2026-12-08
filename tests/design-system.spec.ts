@@ -7,7 +7,11 @@ test("the homepage and catalog use the shared public site settings", async ({ pa
   await expect(page.locator("html")).toHaveAttribute("lang", siteConfig.language);
   await expect(page).toHaveTitle(`${siteConfig.name} | Apartment stays`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", siteConfig.description);
-  await expect(page.getByRole("banner").getByRole("link", { name: siteConfig.name })).toHaveAttribute("href", siteConfig.routes.home);
+  const brand = page.getByRole("banner").getByRole("link", { name: siteConfig.name });
+  await expect(brand).toHaveAttribute("href", siteConfig.routes.home);
+  await expect(brand.getByRole("img", { name: siteConfig.name })).toBeVisible();
+  await expect(page.locator('link[rel="icon"][href^="/favicon.ico"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("sizes", "180x180");
   await expect(page.getByRole("contentinfo")).toContainText(siteConfig.name);
 
   if (process.env.LUNAR_TEST_PRODUCTION !== "1") {
