@@ -44,6 +44,41 @@ test('Velite excludes apartment drafts and their assets before export', () => {
   }
 })
 
+test('opens a supporting photo without leaving the apartment page', async ({ page }) => {
+  test.skip(production, 'The sample apartment is available in prototype mode only.')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(demo)
+
+  const gallery = page.getByRole('region', { name: 'Apartment photos', exact: true })
+  const scrollArea = gallery.getByRole('region', { name: 'More apartment photos' })
+  const supportingPhotos = scrollArea.getByRole('link', { name: /View full image/ })
+  await expect(supportingPhotos).toHaveCount(6)
+  expect(await scrollArea.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true)
+  await scrollArea.press('End')
+  await expect.poll(() => scrollArea.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+  await scrollArea.press('Home')
+
+  const photo = gallery.getByRole('link', { name: /View full image:.*studio apartment layout/ })
+  const original = await photo.getAttribute('href') ?? ''
+  const dialog = page.getByRole('dialog', { name: 'Full-size apartment photo' })
+  const close = dialog.getByRole('button', { name: 'Close' })
+
+  await photo.press('Enter')
+  await expect(page).toHaveURL(new RegExp(demo + '$'))
+  await expect(dialog).toBeVisible()
+  await expect(close).toBeFocused()
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', original)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(photo).toBeFocused()
+
+  await photo.click()
+  await close.click()
+  await expect(dialog).toBeHidden()
+  await expect(photo).toBeFocused()
+  await expect(page).toHaveURL(new RegExp(demo + '$'))
+})
+
 test('landing and catalog lead to a unit-specific local inquiry', async ({ page }) => {
   await page.goto('/')
   const previewLink = page.getByRole('link', { name: 'Preview inquiry' })

@@ -547,9 +547,12 @@
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: var(--media-position, center);
+  }
+
+  .media-frame:not(.media-frame-link) img {
+    aspect-ratio: 4 / 3;
   }
 
   .media-figure figcaption {
@@ -561,15 +564,82 @@
     display: grid;
     gap: var(--space-4);
     grid-template-columns: minmax(0, 1fr);
+    container-type: inline-size;
+    overflow-wrap: anywhere;
   }
 
-  @media (min-width: 36rem) {
-    .media-gallery {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .media-gallery > :first-child {
-      grid-column: 1 / -1;
-    }
+  .gallery-scroll {
+    /* Two rows of the old 4:3 tiles, including the gap between rows. */
+    max-block-size: calc((100cqi - var(--space-4)) * 0.75 + var(--space-4));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--control-border) transparent;
+  }
+
+  .gallery-masonry .media-figure {
+    break-inside: avoid;
+    margin-block-end: var(--space-4);
+  }
+
+  .gallery-scroll .media-frame-link:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .media-frame-link {
+    display: block;
+    position: relative;
+  }
+
+  .media-frame-link-icon {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+    box-sizing: content-box;
+    padding: var(--space-1);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .media-frame-link:is(:hover, :focus-visible) .media-frame-link-icon {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  html:has(.gallery-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .gallery-dialog {
+    margin: auto;
+    max-inline-size: calc(100% - 2 * var(--space-4));
+    max-block-size: calc(100dvh - 2 * var(--space-4));
+    padding: var(--space-3);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--divider);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .gallery-dialog::backdrop {
+    background: rgb(0 0 0 / 0.8);
+  }
+
+  .gallery-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-end: var(--space-3);
+  }
+
+  .gallery-dialog img {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: max(4rem, calc(100dvh - 7.5rem));
+    object-fit: contain;
   }
 
   .fact-list {

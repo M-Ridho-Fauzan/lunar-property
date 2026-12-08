@@ -6,6 +6,7 @@ import { IconCheck } from "@tabler/icons-react";
 
 import { ApartmentInquiry } from "@/components/apartment-inquiry";
 import FloatCtaWidget from "@/components/float-cta-widget";
+import { GalleryImageDialog } from "@/components/gallery-image-dialog";
 import { RentalOptions } from "@/components/rental-options";
 import { MDXContent } from "@/components/mdx-content";
 import { MediaFigure } from "@/components/media-figure";
@@ -41,6 +42,7 @@ export default async function ApartmentPage({ params }: Props) {
     apartment,
     getSitePolicy(),
   );
+  const [cover, ...galleryImages] = apartment.images;
 
   return (
     <article className="unit-detail">
@@ -61,19 +63,26 @@ export default async function ApartmentPage({ params }: Props) {
         className="media-gallery unit-gallery"
         aria-label="Apartment photos"
       >
-        {apartment.images.map(({ image, alt, credit }, index) => (
-          <MediaFigure
-            key={`${image.src}-${index}`}
-            image={image}
-            alt={alt}
-            caption={credit}
-            sizes={
-              index === 0
-                ? "(min-width: 90rem) 34rem, (min-width: 56rem) 42vw, calc(100vw - 2.5rem)"
-                : "(min-width: 90rem) 17rem, (min-width: 56rem) 21vw, (min-width: 36rem) 45vw, calc(100vw - 2.5rem)"
-            }
-          />
-        ))}
+        <MediaFigure
+          image={cover.image}
+          alt={cover.alt}
+          caption={cover.credit}
+          sizes="(min-width: 90rem) 34rem, (min-width: 56rem) 42vw, calc(100vw - 2.5rem)"
+        />
+        {galleryImages.length > 0 && (
+          <GalleryImageDialog>
+            {galleryImages.map(({ image, alt, credit }, index) => (
+              <MediaFigure
+                key={`${image.src}-${index}`}
+                image={image}
+                alt={alt}
+                caption={credit}
+                sizes="(min-width: 90rem) 17rem, (min-width: 56rem) 21vw, (min-width: 48rem) calc(50vw - 2.5rem), calc(50vw - 1.75rem)"
+                linkToFullImage
+              />
+            ))}
+          </GalleryImageDialog>
+        )}
       </section>
       <div className="content-stack">
         <dl className="fact-list">
