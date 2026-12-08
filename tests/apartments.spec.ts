@@ -52,11 +52,16 @@ test('opens a supporting photo without leaving the apartment page', async ({ pag
   const gallery = page.getByRole('region', { name: 'Apartment photos', exact: true })
   const scrollArea = gallery.getByRole('region', { name: 'More apartment photos' })
   const supportingPhotos = scrollArea.getByRole('link', { name: /View full image/ })
+  const scrollHint = gallery.getByRole('button', { name: 'Scroll to more apartment photos' })
   await expect(supportingPhotos).toHaveCount(6)
   expect(await scrollArea.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true)
-  await scrollArea.press('End')
+  await expect(scrollHint).toBeVisible()
+  await scrollHint.click()
   await expect.poll(() => scrollArea.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+  await scrollArea.press('End')
+  await expect(scrollHint).toBeHidden()
   await scrollArea.press('Home')
+  await expect(scrollHint).toBeVisible()
 
   const photo = gallery.getByRole('link', { name: /View full image:.*studio apartment layout/ })
   const original = await photo.getAttribute('href') ?? ''

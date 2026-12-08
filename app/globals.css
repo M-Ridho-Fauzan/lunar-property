@@ -568,6 +568,10 @@
     overflow-wrap: anywhere;
   }
 
+  .gallery-scroll-frame {
+    position: relative;
+  }
+
   .gallery-scroll {
     /* Two rows of the old 4:3 tiles, including the gap between rows. */
     max-block-size: calc((100cqi - var(--space-4)) * 0.75 + var(--space-4));
@@ -583,6 +587,26 @@
 
   .gallery-scroll .media-frame-link:focus-visible {
     outline-offset: -4px;
+  }
+
+  .gallery-scroll-hint {
+    position: absolute;
+    inset-block-end: var(--space-2);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    border-radius: 999px;
+    color: var(--link);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery-scroll-hint svg {
+      animation: gallery-scroll-nudge 850ms var(--ease-settle) 2;
+    }
+  }
+
+  @keyframes gallery-scroll-nudge {
+    50% { transform: translateY(3px); }
   }
 
   .media-frame-link {
