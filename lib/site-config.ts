@@ -15,7 +15,7 @@ export const siteConfig = {
   language: "en",
   dateLocale: "en-GB",
   timeZone: { id: "Asia/Jakarta", label: "Jakarta time" },
-  defaultTheme: "dark",
+  defaultTheme: "system",
   homepage: { featuredApartmentLimit: 3 },
   // Match these paths to the App Router folders when moving a page.
   routes: {

@@ -65,6 +65,7 @@
   --motion-beat: 65ms;
   --motion-control: var(--motion-feedback) var(--ease-settle);
   --motion-reveal: 360ms var(--ease-settle);
+  --motion-theme: 520ms;
 }
 
 :root.light {
@@ -82,6 +83,25 @@
   --link: #765a28;
   --focus: #765a28;
   --status-success: #2e7d59;
+}
+
+/* Theme colors are committed together before the browser captures the new view. */
+:root[data-theme-transition] *,
+:root[data-theme-transition] *::before,
+:root[data-theme-transition] *::after {
+  transition-duration: 0s !important;
+}
+
+:root[data-theme-transition="fade"]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-theme-transition="fade"]::view-transition-group(root),
+:root[data-theme-transition="fade"]::view-transition-old(root),
+:root[data-theme-transition="fade"]::view-transition-new(root) {
+  animation-duration: var(--motion-theme);
+  /* Keep the snapshot blend proportional to elapsed time. */
+  animation-timing-function: linear;
 }
 
 @media (min-width: 48rem) {
@@ -406,7 +426,7 @@
     padding-inline: var(--space-2);
     white-space: nowrap;
   }
-  .theme-control[aria-pressed="true"] {
+  .light .theme-control {
     border-color: var(--link);
   }
   .theme-control svg {
@@ -830,6 +850,14 @@
     padding-block-start: 0;
   }
   .landing-hero {
+    --hero-canvas: #110f0f;
+    --hero-ink: #f5f5f2;
+    --hero-accent: #e8cc94;
+    --hero-description: #e4dfd7;
+    --hero-cta: #d9b97a;
+    --hero-cta-hover: var(--hero-accent);
+    --hero-cta-ink: var(--hero-canvas);
+    --focus: var(--hero-accent);
     position: relative;
     isolation: isolate;
     display: grid;
@@ -837,19 +865,54 @@
     min-height: clamp(25rem, 37vw, 34rem);
     margin-inline: calc(-1 * var(--gutter));
     padding: var(--space-12) var(--gutter);
-    background: #110f0f;
-    color: #f5f5f2;
-    --focus: #e8cc94;
+    background: var(--hero-canvas);
+    color: var(--hero-ink);
+  }
+  :root.light .landing-hero {
+    --hero-canvas: #f6eee3;
+    --hero-ink: #27221e;
+    --hero-accent: #765a28;
+    --hero-description: color-mix(in srgb, var(--hero-ink) 86%, var(--hero-canvas));
+    --hero-cta: var(--hero-accent);
+    --hero-cta-hover: color-mix(in srgb, var(--hero-cta) 85%, var(--hero-ink));
+    --hero-cta-ink: var(--hero-canvas);
+  }
+  .landing-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--hero-canvas) 88%, transparent) 30%,
+      color-mix(in srgb, var(--hero-canvas) 68%, transparent) 48%,
+      transparent 72%
+    );
   }
   .hero-art {
     position: absolute;
     inset: 0 0 0 auto;
-    z-index: -1;
+    z-index: -2;
     width: 80%;
+    height: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 25%);
+  }
+  .hero-frame {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  :root:not(.light) .hero-frame[data-appearance="dark"],
+  :root.light .hero-frame[data-appearance="light"] {
+    display: block;
+  }
+  .hero-frame img {
+    width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: right top;
-    mask-image: linear-gradient(to right, transparent, black 25%);
   }
   .hero-copy {
     width: min(46%, 35rem);
@@ -861,32 +924,32 @@
     letter-spacing: -0.035em;
   }
   .hero-copy em {
-    color: #e8cc94;
+    color: var(--hero-accent);
     font-family: var(--font-display);
     font-style: italic;
   }
   .hero-copy p {
     max-width: 36ch;
     margin-block: var(--space-6);
-    color: #e4dfd7;
+    color: var(--hero-description);
     text-wrap: pretty;
   }
   .hero-copy .button {
-    background: #d9b97a;
-    color: #0a0a0b;
-    border-color: #d9b97a;
+    background: var(--hero-cta);
+    color: var(--hero-cta-ink);
+    border-color: var(--hero-cta);
     gap: var(--space-6);
   }
   .hero-copy .button:hover {
-    background: #e8cc94;
-    color: #0a0a0b;
+    background: var(--hero-cta-hover);
+    color: var(--hero-cta-ink);
   }
   .hero-caption {
     position: absolute;
     right: var(--gutter);
     bottom: var(--space-3);
-    background: #161310;
-    color: #e7dfd4;
+    background: var(--hero-canvas);
+    color: var(--hero-description);
     padding: 0.15rem 0.5rem;
     font-size: 0.75rem;
   }
@@ -1374,8 +1437,10 @@
     .hero-art {
       width: 100%;
       height: clamp(13rem, 56vw, 24rem);
-      object-position: right top;
       mask-image: linear-gradient(to bottom, black 65%, transparent);
+    }
+    .landing-hero::after {
+      background: linear-gradient(to bottom, transparent 28%, var(--hero-canvas) 51%);
     }
     .hero-copy {
       width: 100%;
@@ -1463,11 +1528,6 @@
     }
   }
 
-  .theme-control:focus .theme-sun,
-  .theme-control:focus .theme-moon {
-    animation: turn-theme-icon var(--motion-feedback) var(--ease-settle);
-  }
-
   @supports (animation-timeline: view()) {
     .collection-heading {
       position: relative;
@@ -1493,14 +1553,6 @@
   }
   to {
     transform: translateY(0);
-  }
-}
-@keyframes turn-theme-icon {
-  from {
-    transform: rotate(-24deg) scale(0.9);
-  }
-  to {
-    transform: rotate(0) scale(1);
   }
 }
 @keyframes draw-editorial-rule {

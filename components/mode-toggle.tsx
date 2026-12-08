@@ -3,23 +3,26 @@
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
-const subscribe = () => () => {};
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const hydrated = useSyncExternalStore(
+  const light = useSyncExternalStore(
     subscribe,
-    () => true,
+    () => document.documentElement.classList.contains("light"),
     () => false,
   );
-  const light = hydrated && resolvedTheme === "light";
 
   return (
     <button
       className="button theme-control"
       type="button"
       aria-pressed={light}
-      onClick={() => setTheme(light ? "dark" : "light")}
+      onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
     >
       <svg
         className="theme-moon"

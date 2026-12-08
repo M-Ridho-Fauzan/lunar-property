@@ -12,6 +12,7 @@ import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { SiteFooter } from "@/components/layout/site-footer";
 import SiteHeader from "@/components/layout/site-header";
+import { ThemeAppearance } from "@/components/theme-appearance";
 
 const policy = getSitePolicy();
 const noindex =
@@ -50,11 +51,11 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider
-          attribute="class"
+          attribute="data-theme"
           defaultTheme={siteConfig.defaultTheme}
-          enableSystem={false}
-          disableTransitionOnChange
+          enableColorScheme={false}
         >
+          <ThemeAppearance />
           <a className="skip-link button" href="#main-content">
             Skip to content
           </a>

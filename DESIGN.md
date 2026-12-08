@@ -31,7 +31,7 @@ The semantic CSS variables in `app/globals.css` preserve the source swatches. Da
 
 ## Interaction and imagery
 
-Default to dark on first visit, preserve a user's explicit light choice and give the theme switch an accessible name and state. Aim for direct control feedback. Decorative 300–600ms fades follow the PDF. With reduced motion, remove parallax and reveal delays and keep content visible. Check keyboard focus order and use an offset focus indicator visible against both themes. A sticky mobile CTA must clear safe areas, errors and focused controls.
+Follow system color preference on first visit and preserve the visitor’s explicit choice. Give the theme switch an accessible name and state. Aim for direct control feedback. Decorative 300–600ms fades follow the PDF. With reduced motion, remove parallax and reveal delays and keep content visible. Check keyboard focus order and use an offset focus indicator visible against both themes. A sticky mobile CTA must clear safe areas, errors and focused controls.
 
 Each unit shows identity, supported duration, capacity and pricing basis before the form. Active, hover, focus, selected, invalid, empty and prototype-disabled states need distinct cues. Attach errors to fields, retain entries after validation and explain when a prototype cannot open WhatsApp. Use a plain empty state when no unit is eligible.
 
@@ -42,20 +42,22 @@ Use licensed room, building and amenity photos with dimensions, intentional foca
 
 - The shell provides a skip link, Lunar Property wordmark, primary navigation and footer. The header uses the supplied crop of Logo (4) as a transparent WebP and darkens it on light surfaces. The home link takes its accessible name from the site settings. The prototype badge identifies the sample routes. The browser and Apple touch icons use the moon-and-building mark from Logo (1).
 - Use `button` and `button--primary` for native actions or navigation styled as a button. Use `text-link` for prose navigation, `field` and `field-control` for labeled controls, and `badge` for short factual labels. `editorial-card` provides a bordered surface with a split variant. Control borders, focus, error and disabled states have independent roles.
-- The responsive shell uses 20, 32 and 48px gutters. A 7:5 editorial grid starts at 896px. The first detail image spans the gallery width. The landing and catalog share a 3:2 cover and the same Velite-backed offering summary. `MediaFigure` preserves the image description and credit. The homepage keeps the illustrated moonlit façade dark in both themes. Art-direct the crop against the licensed property photography before launch.
+- The responsive shell uses 20, 32 and 48px gutters. A 7:5 editorial grid starts at 896px. The first detail image spans the gallery width. The landing and catalog share a 3:2 cover and the same Velite-backed offering summary. `MediaFigure` preserves the image description and credit. Art-direct the homepage hero crop against the licensed property photography before launch.
 
 Font source and license files are retained with the assets. [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) ? [Cormorant OFL](public/fonts/cormorant-garamond-OFL.txt) ? [DM Sans](https://fonts.google.com/specimen/DM+Sans) ? [DM Sans OFL](public/fonts/dm-sans-OFL.txt)
 
 ## Motion in the apartment journey
 
-Use CSS for these interactions. Keep the first rendered frame readable and the preloaded hero image stationary at full opacity. The theme toggle and formatted inquiry preview use local state.
+Keep the first rendered frame readable and the selected hero image stationary at full opacity. The homepage preloads only the responsive image selected by the theme provider. Theme changes keep the visible palette and artwork in place until the incoming hero image decodes. A single 520ms document crossfade blends the old and new scenes, including the reading gradient, hero copy, navbar and stay search. Reduced motion or browsers without native view transitions apply the prepared appearance immediately.
+
+`app/hero-assets.ts` maps the 1536 × 1024 WebPs for Golden Hour and Moonlight. Both use the same crop, perspective and building alignment. Golden Hour pairs warm ivory with charcoal and bronze. Moonlight pairs charcoal with warm ivory and soft gold. Each captured scene includes its own artwork, canvas, reading gradient and copy palette.
 
 | Moment | Treatment |
 |---|---|
 | Landing | Headline settles upward by 8px over 560ms. Intro copy follows one 65ms beat later. Both start at full opacity. Keep the CTA available throughout. |
 | Editorial section and navigation | A short champagne rule extends as the featured heading enters the viewport in browsers with view timelines. A newly mounted catalog or detail heading settles on entry. Navigation links draw an underline on hover and keyboard focus. |
 | Offering and CTA | Fine-pointer hover or keyboard focus enlarges the cover to 1.025 inside its reserved frame. CTA arrows travel 0.2rem on intent. Touch gets press feedback without a hover prerequisite. |
-| Theme and inquiry | Apply the new palette immediately to keep text readable. The focused theme control turns its incoming icon. The local message preview uses a 360ms reveal. |
+| Theme and inquiry | Crossfade the prepared theme as one scene. The theme control follows the committed palette. The local message preview uses a 360ms reveal. |
 
 Use `--motion-feedback` (180ms) for control feedback, `--motion-entrance` (560ms) for a single editorial entrance and `--motion-beat` (65ms) for the second element only. `--ease-settle` starts quickly and settles without overshoot. Restrict moving elements to transforms and opacity. Keep links, hit areas, image dimensions and focus outlines stable. Avoid exit delays or repeated staggered lists. Scroll position stays under visitor control.
 
