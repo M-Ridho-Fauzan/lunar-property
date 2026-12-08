@@ -2,6 +2,7 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import { defineCollection, defineConfig, s, type Schema } from 'velite'
 
 import { apartmentSchema } from './lib/apartment-schema'
+import { siteConfig } from './lib/site-config'
 import { getSitePolicy, isApartmentPublishable, isPublishable } from './lib/site-policy'
 
 const sitePolicy = getSitePolicy()
@@ -135,7 +136,7 @@ const apartments = defineCollection({
   name: 'Apartment',
   pattern: 'apartments/**/*.mdx',
   schema: publicationSchema(
-    apartmentSchema.transform(data => ({ ...data, permalink: `/apartemen/${data.slug}` })),
+    apartmentSchema.transform(data => ({ ...data, permalink: `${siteConfig.routes.apartments}/${data.slug}` })),
     record => isApartmentPublishable(record, sitePolicy.mode, process.env.APARTMENT_WHATSAPP_RECIPIENT)
   )
 })

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 
 import { civilDay, formatStayDay, StayCalendar } from '@/components/stay-calendar'
-import { formatDuration, getJakartaDate } from '@/lib/apartment-inquiry'
+import { formatDuration, getSiteDate } from '@/lib/apartment-inquiry'
 
 export type StaySearchApartment = {
   title: string
@@ -111,7 +111,7 @@ export function StaySearch({ apartments }: { apartments: StaySearchApartment[] }
   }, [submitted])
 
   function openField(field: Field) {
-    setToday(civilDay(getJakartaDate()))
+    setToday(civilDay(getSiteDate()))
     setOpen(field)
   }
 
@@ -143,7 +143,7 @@ export function StaySearch({ apartments }: { apartments: StaySearchApartment[] }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (checkIn === null || checkIn < civilDay(getJakartaDate())) {
+    if (checkIn === null || checkIn < civilDay(getSiteDate())) {
       setError('Choose a check-in date.')
       openField('checkIn')
       return

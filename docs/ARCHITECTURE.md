@@ -15,6 +15,12 @@ Post timestamps come from explicit updated frontmatter or the publication date. 
 4. The apartment inquiry uses a client component. It validates the arrival date in `Asia/Jakarta`, the rental option, duration, guest count, name and optional notes. The browser holds the draft and builds the WhatsApp URL after validation. Prototype only renders a local preview. No customer data crosses a project server.
 5. Derive page metadata, social images and production sitemap from the same records and host config. Use local rights-cleared responsive images with intrinsic dimensions and appropriate sizes. Give the actual LCP photo priority when measurements justify it. Subset licensed fonts and load only the two necessary families and weights.
 
+## Public site settings
+
+Edit [lib/site-config.ts](../lib/site-config.ts) for the brand, homepage metadata, navigation labels, theme default, display locales, and local date settings. Use the configured catalog base path in both page links and Velite permalinks. A path change also requires updating the App Router folder and reviewing redirects. The Velite `options` collection contains unused starter content and does not configure the Lunar UI.
+
+The preview URL in site settings is informational. Production origin and verified WhatsApp contact remain deployment settings enforced by `lib/site-policy.ts`. Apartment-specific facts and metadata remain in their respective content records.
+
 ## Tooling decisions
 
 Use the existing pnpm lockfile. Propose a Next-compatible ESLint flat config with a direct lint script and a minimal formatter only after reviewing the diff on existing source. Next build is a separate gate. Review whether Shiki and rehype-pretty-code still serve retained posts before removing them. Type/test tooling is currently under dependencies. Moving it requires a Vercel build-install check. Keep existing dependencies and bundler until a reviewed change solves a demonstrated problem.

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-import { buildInquiry, getJakartaDate, getWhatsAppLink } from '../lib/apartment-inquiry'
+import { buildInquiry, getSiteDate, getWhatsAppLink } from '../lib/apartment-inquiry'
+import { siteConfig } from '../lib/site-config'
 import { getPublishedApartmentInquiryDestination, getSitePolicy } from '../lib/site-policy'
 
 const options = [
@@ -11,7 +12,7 @@ const apartment = { title: 'Studio & Kota', slug: 'studio-kota', maxGuests: 2, o
 const input = { option: 'night', arrival: '2028-02-29', duration: '3', guests: '2', visitor: 'Réza', notes: 'Tarif & fasilitas?\nTerima kasih ☾' }
 
 test('validates the selected option, civil date, duration and capacity', () => {
-  const today = getJakartaDate(new Date('2028-02-28T18:00:00Z'))
+  const today = getSiteDate(new Date('2028-02-28T18:00:00Z'))
   expect(today).toBe('2028-02-29')
   expect(buildInquiry(apartment, input, today)).toHaveProperty('message')
   for (const changes of [
@@ -47,5 +48,7 @@ test('WhatsApp requires approved production contact and serializes the local pre
   expect(url.search).toContain('Studio%20%26%20Kota')
   expect([...url.searchParams]).toEqual([['text', result.message]])
   expect(result.message).toContain('Studio & Kota (studio-kota)')
+  expect(result.message).toContain(`Hello ${siteConfig.name}`)
+  expect(result.message).toContain(`Arrival: ${input.arrival} (${siteConfig.timeZone.label})`)
   expect(result.message).toContain('Tarif & fasilitas?\nTerima kasih ☾')
 })

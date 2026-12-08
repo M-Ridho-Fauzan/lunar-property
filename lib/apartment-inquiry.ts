@@ -1,4 +1,5 @@
 import type { InquiryDestination } from './site-policy'
+import { siteConfig } from './site-config'
 
 export type RentalUnit = 'hour' | 'night' | 'day' | 'month'
 
@@ -25,12 +26,12 @@ export type InquiryErrors = Partial<Record<InquiryField, string>>
 export const visitorLimit = 80
 export const notesLimit = 300
 
-const jakartaCalendar = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
+const siteCalendar = new Intl.DateTimeFormat('en-CA', {
+  timeZone: siteConfig.timeZone.id, year: 'numeric', month: '2-digit', day: '2-digit'
 })
 
-export function getJakartaDate(now = new Date()) {
-  const parts = Object.fromEntries(jakartaCalendar.formatToParts(now).map(({ type, value }) => [type, value]))
+export function getSiteDate(now = new Date()) {
+  const parts = Object.fromEntries(siteCalendar.formatToParts(now).map(({ type, value }) => [type, value]))
   return `${parts.year}-${parts.month}-${parts.day}`
 }
 
@@ -60,7 +61,7 @@ export function buildInquiry(
   const notes = input.notes.trim()
 
   if (!option) errors.option = 'Choose an available rental option.'
-  if (!isDate(input.arrival, today)) errors.arrival = 'Choose today or a later arrival date (Jakarta time).'
+  if (!isDate(input.arrival, today)) errors.arrival = `Choose today or a later arrival date (${siteConfig.timeZone.label}).`
   if (option && !isCount(input.duration, option.minDuration, option.maxDuration)) {
     errors.duration = option.minDuration === option.maxDuration
       ? `Enter a duration of ${formatDuration(option.minDuration, option.unit)}.`
@@ -77,11 +78,11 @@ export function buildInquiry(
 
   return {
     message: [
-      'Hello Lunar Property, I’d like to ask about this apartment.',
+      `Hello ${siteConfig.name}, I’d like to ask about this apartment.`,
       '',
       `Apartment: ${apartment.title} (${apartment.slug})`,
       `Rental option: ${option.label}`,
-      `Arrival: ${input.arrival} (Jakarta time)`,
+      `Arrival: ${input.arrival} (${siteConfig.timeZone.label})`,
       `Duration: ${formatDuration(Number(input.duration), option.unit)}`,
       `Guests: ${Number(input.guests)}`,
       `Name: ${visitor}`,

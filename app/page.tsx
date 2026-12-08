@@ -5,13 +5,17 @@ import Link from 'next/link'
 import { ApartmentList } from '@/components/apartment-list'
 import { StaySearch } from '@/components/stay-search'
 import { publishedApartments, publishedPosts } from '@/lib/content'
+import { siteConfig } from '@/lib/site-config'
 import { getSitePolicy } from '@/lib/site-policy'
 
 import facade from './moonlit-facade.webp'
 
 export const metadata: Metadata = {
-  title: 'Lunar Property | Apartment stays',
-  description: 'Explore the Lunar Property apartment collection by location, room size and rental terms.'
+  title: `${siteConfig.name} | Apartment stays`,
+  description: siteConfig.description,
+  ...(siteConfig.author && {
+    authors: [{ name: siteConfig.author, url: siteConfig.links.personalSite || undefined }]
+  })
 }
 
 export default function Home() {
@@ -24,8 +28,8 @@ export default function Home() {
         <Image className="hero-art" src={facade} sizes="(min-width: 90rem) 90rem, 100vw" preload alt="" />
         <div className="hero-copy">
           <h1 id="landing-title">A place to<br /><em>come home to.</em></h1>
-          <p>Explore the Lunar Property collection by location, room size and length of stay. Find the details you need before you inquire.</p>
-          {showCatalog && <Link className="button button--primary" href="/apartemen">Explore apartments <span aria-hidden="true">→</span></Link>}
+          <p>Explore the {siteConfig.name} collection by location, room size and length of stay. Find the details you need before you inquire.</p>
+          {showCatalog && <Link className="button button--primary" href={siteConfig.routes.apartments}>Explore apartments <span aria-hidden="true">→</span></Link>}
         </div>
         <span className="hero-caption">Architectural illustration</span>
       </section>
@@ -37,9 +41,9 @@ export default function Home() {
       <section className="collection" aria-labelledby="featured-title">
         <header className="collection-heading">
           <h2 id="featured-title">Featured apartments</h2>
-          {showCatalog && <Link className="text-link collection-link" href="/apartemen">Full catalog <span aria-hidden="true">↗</span></Link>}
+          {showCatalog && <Link className="text-link collection-link" href={siteConfig.routes.apartments}>Full catalog <span aria-hidden="true">↗</span></Link>}
         </header>
-        <ApartmentList apartments={publishedApartments.slice(0, 3)} heading="h3" />
+        <ApartmentList apartments={publishedApartments.slice(0, siteConfig.homepage.featuredApartmentLimit)} heading="h3" />
       </section>
       {publishedPosts.length > 0 && (
         <details className="article-index">

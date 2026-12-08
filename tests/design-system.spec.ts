@@ -1,5 +1,23 @@
 import { expect, test } from "@playwright/test";
 
+import { siteConfig } from "../lib/site-config";
+
+test("the homepage and catalog use the shared public site settings", async ({ page }) => {
+  await page.goto(siteConfig.routes.home);
+  await expect(page.locator("html")).toHaveAttribute("lang", siteConfig.language);
+  await expect(page).toHaveTitle(`${siteConfig.name} | Apartment stays`);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", siteConfig.description);
+  await expect(page.getByRole("banner").getByRole("link", { name: siteConfig.name })).toHaveAttribute("href", siteConfig.routes.home);
+  await expect(page.getByRole("contentinfo")).toContainText(siteConfig.name);
+
+  if (process.env.LUNAR_TEST_PRODUCTION !== "1") {
+    const catalog = page.getByRole("link", { name: "Explore apartments" });
+    await expect(catalog).toHaveAttribute("href", siteConfig.routes.apartments);
+    await catalog.click();
+    await expect(page).toHaveTitle(`Apartment catalog | ${siteConfig.name}`);
+  }
+});
+
 test("dark is the default and a keyboard-selected light theme persists", async ({
   page,
 }) => {

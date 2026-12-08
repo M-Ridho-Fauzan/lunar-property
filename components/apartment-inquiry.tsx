@@ -5,9 +5,10 @@ import { useState, type FormEvent } from 'react'
 
 import { NativeSelect } from '@/components/ui/native-select'
 import {
-  buildInquiry, formatDuration, getJakartaDate, getWhatsAppLink, notesLimit, visitorLimit,
+  buildInquiry, formatDuration, getSiteDate, getWhatsAppLink, notesLimit, visitorLimit,
   type InquiryApartment, type InquiryErrors, type InquiryField
 } from '@/lib/apartment-inquiry'
+import { siteConfig } from '@/lib/site-config'
 import type { InquiryDestination } from '@/lib/site-policy'
 
 const fields = ['option', 'arrival', 'duration', 'guests', 'visitor', 'notes'] as const
@@ -35,7 +36,7 @@ export function ApartmentInquiry({ apartment, destination }: {
     const result = buildInquiry(apartment, {
       option: read('option'), arrival: read('arrival'), duration: read('duration'),
       guests: read('guests'), visitor: read('visitor'), notes: read('notes')
-    }, getJakartaDate())
+    }, getSiteDate())
 
     if ('errors' in result) {
       setErrors(result.errors)
@@ -88,7 +89,7 @@ export function ApartmentInquiry({ apartment, destination }: {
         <div className="field">
           <label htmlFor={fieldId('arrival')}>Arrival date</label>
           <input className="field-control" type="date" required {...control('arrival', 'inquiry-date-hint')} />
-          <p className="muted inquiry-hint" id="inquiry-date-hint">Jakarta time</p>
+          <p className="muted inquiry-hint" id="inquiry-date-hint">{siteConfig.timeZone.label}</p>
           {error('arrival')}
         </div>
         <div className="field">

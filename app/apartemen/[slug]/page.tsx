@@ -11,6 +11,7 @@ import { RentalOptions } from "@/components/rental-options";
 import { MDXContent } from "@/components/mdx-content";
 import { MediaFigure } from "@/components/media-figure";
 import { getApartmentBySlug, publishedApartments } from "@/lib/content";
+import { siteConfig } from "@/lib/site-config";
 import {
   getPublishedApartmentInquiryDestination,
   getSitePolicy,
@@ -47,7 +48,7 @@ export default async function ApartmentPage({ params }: Props) {
   return (
     <article className="unit-detail">
       <header className="page-intro">
-        <Link className="text-link collection-link" href="/apartemen">
+        <Link className="text-link collection-link" href={siteConfig.routes.apartments}>
           <span aria-hidden="true">←</span> Apartment catalog
         </Link>
         <h1 className="page-heading">{apartment.title}</h1>

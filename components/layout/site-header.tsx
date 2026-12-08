@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ModeToggle } from "../mode-toggle";
 import { getPageBySlug } from "@/lib/content";
+import { siteConfig } from "@/lib/site-config";
 
 export default function SiteHeader({
   policy,
@@ -9,6 +10,10 @@ export default function SiteHeader({
   policy: boolean;
   publishedApart: boolean;
 }) {
+  const { brand, navigation, routes } = siteConfig;
+  const about = getPageBySlug(navigation.about.slug);
+  const contact = getPageBySlug(navigation.contact.slug);
+
   return (
     <header
       className="site-header w-full flex justify-center sticky top-0 z-10"
@@ -16,9 +21,9 @@ export default function SiteHeader({
     >
       <div className="masthead site-width">
         <div className="identity">
-          <Link className="brand" href="/" prefetch={false}>
-            <span className="brand-name">Lunar</span>
-            <span className="brand-detail">Property</span>
+          <Link className="brand" href={routes.home} prefetch={false}>
+            <span className="brand-name">{brand.name}</span>{" "}
+            <span className="brand-detail">{brand.detail}</span>
           </Link>
           {policy && <span className="badge">Prototype</span>}
         </div>
@@ -27,29 +32,29 @@ export default function SiteHeader({
           <ul>
             {publishedApart && (
               <li>
-                <Link href="/apartemen" prefetch={false}>
-                  Apartments
+                <Link href={routes.apartments} prefetch={false}>
+                  {navigation.apartments}
                 </Link>
               </li>
             )}
-            {getPageBySlug("about") && (
+            {about && (
               <li>
-                <Link href="/about" prefetch={false}>
-                  About
+                <Link href={about.permalink} prefetch={false}>
+                  {navigation.about.label}
                 </Link>
               </li>
             )}
-            {getPageBySlug("contact") && (
+            {contact && (
               <li>
-                <Link href="/contact" prefetch={false}>
-                  Contact
+                <Link href={contact.permalink} prefetch={false}>
+                  {navigation.contact.label}
                 </Link>
               </li>
             )}
             {policy && (
               <li>
-                <Link className="nav-inquiry" href="/prototype/inquiry">
-                  Inquiry demo
+                <Link className="nav-inquiry" href={routes.inquiryDemo}>
+                  {navigation.inquiryDemo}
                 </Link>
               </li>
             )}
