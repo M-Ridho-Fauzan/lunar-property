@@ -3,19 +3,16 @@ title: Style Guide
 slug: style-guide
 date: 1970-01-01 00:00:00
 cover: cover.jpg
+description: Sample editorial style guide for headings, lists, code, tables, and media.
 ---
 
 Below is just about everything you’ll need to style in the theme. Check the source code to see the many embedded elements within paragraphs.
 
 ---
 
-### Headings
-
-# Heading 1
+## Heading examples
 
 Doloremque dolor voluptas est sequi omnis. Pariatur ut aut. Sed enim tempora qui veniam qui cum vel.
-
-## Heading 2
 
 Doloremque dolor voluptas est sequi omnis. Pariatur ut aut. Sed enim tempora qui veniam qui cum vel.
 
@@ -43,20 +40,20 @@ It's very easy to make some words **bold** and other words _italic_ with Markdow
 
 HTML and CSS are our tools. Mauris a ante. Suspendisse quam sem, consequat at, commodo vitae, feugiat in, nunc. Morbi imperdiet augue quis tellus. Praesent mattis, massa quis luctus fermentum, turpis mi volutpat justo, eu volutpat enim diam eget metus. To copy a file type COPY filename. Dinner’s at 5:00. Let’s make that 7. This text has been struck.
 
-#### Emphasis
+### Emphasis
 
 _This text will be italic_\
 **This text will be bold**\
 _You **can** combine them_
 
-#### Preformatted Text
+### Preformatted Text
 
 The silver swan, who living had no note,\
 When death approached, unlocked her silent throat;
 
-#### Text-level semantics
+### Text-level semantics
 
-The [a element](#foo) example\
+The [a element](#top) example\
 The <abbr>abbr element</abbr> and <abbr title="Title text">abbr element with title</abbr> examples\
 The **b element** example\
 The <cite>cite element</cite> example\
@@ -79,15 +76,15 @@ The <sup>sup element</sup> example\
 The <var>var element</var> example\
 The <u>u element</u> example
 
-#### Footnotes
+### Footnotes
 
 You can create footnotes like this[^footnote].
 
 ---
 
-### List Types
+## List Types
 
-#### Ordered List
+### Ordered List
 
 Sometimes you want numbered lists:
 
@@ -97,7 +94,7 @@ Sometimes you want numbered lists:
 4. Nested list item B
 5. List Item 3
 
-#### Unordered List
+### Unordered List
 
 Sometimes you want bullet points:
 
@@ -114,10 +111,12 @@ Alternatively,
 
 But I have to admit, tasks lists are my favorite:
 
-- [x] This is a complete item
-- [ ] This is an incomplete item
+<ul>
+  <li><label><input type="checkbox" checked disabled> This is a complete item</label></li>
+  <li><label><input type="checkbox" disabled> This is an incomplete item</label></li>
+</ul>
 
-#### Definition List
+### Definition List
 
 <dl>
   <dt>Definition List Title</dt>
@@ -128,7 +127,7 @@ But I have to admit, tasks lists are my favorite:
 
 ---
 
-### Blockquotes
+## Blockquotes
 
 Let’s keep it simple. Italics are good to help set it off from the body text. Be sure to style the citation.
 
@@ -139,7 +138,7 @@ And here’s a bit of trailing text.
 
 ---
 
-### Table
+## Table
 
 If you want to embed table, this is how you do it:
 
@@ -149,14 +148,14 @@ If you want to embed table, this is how you do it:
 | Division 1     | Division 2     | Division 3     |
 | Division 1     | Division 2     | Division 3     |
 
-| Name   |         | Age | Sex    | Location |
+| Given name | Family name | Age | Sex    | Location |
 | ------ | ------- | --- | ------ | -------- |
 | Naruto | Uzumaki | 16  | Male   | Konoha   |
 | Sakura | Haruno  | 16  | Female | Konoha   |
 
 ---
 
-### Code
+## Code
 
 Code can be presented inline, like `<?php bloginfo('stylesheet_url'); ?>`, or within a `<pre>` block. Because we have more specific typographic needs for code, we’ll specify Consolas and Monaco ahead of the browser-defined monospace font.
 
@@ -206,21 +205,21 @@ export default defineConfig({
 
 ---
 
-### Media
+## Media
 
 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.
 
-#### Wide Image
+### Wide Image
 
 ![Wide Image](img-03.jpg)
 
-#### Big Image
+### Big Image
 
 ![Big Image](img-01.jpg)
 
 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
 
-#### Small Image
+### Small Image
 
 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.
 

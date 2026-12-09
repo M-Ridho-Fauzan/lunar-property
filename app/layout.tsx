@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 
-import {
-  publishedApartments,
-  publishedPages,
-  publishedPosts,
-} from "@/lib/content";
+import { publishedApartments } from "@/lib/content";
+import { indexableOrigin } from "@/lib/seo";
 import { getSitePolicy } from "@/lib/site-policy";
 
 import "./globals.css";
@@ -15,15 +12,9 @@ import SiteHeader from "@/components/layout/site-header";
 import { ThemeAppearance } from "@/components/theme-appearance";
 
 const policy = getSitePolicy();
-const noindex =
-  policy.mode === "prototype" ||
-  (!publishedPages.length &&
-    !publishedPosts.length &&
-    !publishedApartments.length);
-
 export const metadata: Metadata = {
   title: siteConfig.name,
-  ...(noindex && { robots: { index: false } }),
+  ...(!indexableOrigin && { robots: { index: false } }),
 };
 
 export default function RootLayout({

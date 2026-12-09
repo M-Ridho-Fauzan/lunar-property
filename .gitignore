@@ -62,5 +62,5 @@ next-env.d.ts
 
 # privat requirement
 docs/preferences
-catatan.adoc
+catatan.md
 assets-local

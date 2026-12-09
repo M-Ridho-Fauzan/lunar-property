@@ -42,7 +42,11 @@ export function ApartmentInquiry({ apartment, destination }: {
       setErrors(result.errors)
       setPreview(null)
       const first = fields.find(field => result.errors[field])
-      if (first) requestAnimationFrame(() => document.getElementById(fieldId(first))?.focus())
+      if (first) requestAnimationFrame(() => {
+        const invalid = document.getElementById(fieldId(first))
+        invalid?.focus({ preventScroll: true })
+        invalid?.scrollIntoView({ block: 'center' })
+      })
       return
     }
 

@@ -5,14 +5,18 @@ import { ApartmentList } from "@/components/apartment-list";
 import { HeroArt } from "@/components/hero-art";
 import { StaySearch } from "@/components/stay-search";
 import { publishedApartments, publishedPosts } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { getSitePolicy } from "@/lib/site-policy";
 
 import { heroAssets, heroSizes, preloadHero } from "./hero-assets";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Apartment stays`,
-  description: siteConfig.description,
+  ...pageMetadata({
+    path: siteConfig.routes.home,
+    title: `${siteConfig.name} | Apartment stays`,
+    description: siteConfig.description,
+  }),
   ...(siteConfig.author && {
     authors: [
       {

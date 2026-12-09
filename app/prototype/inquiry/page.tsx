@@ -4,6 +4,11 @@ import { getSitePolicy } from '@/lib/site-policy'
 
 import { InquiryPreview } from './inquiry-preview'
 
+export const metadata = {
+  title: 'Prototype inquiry',
+  description: 'Preview a sample inquiry locally without a recipient.'
+}
+
 export default function PrototypeInquiryPage() {
   if (getSitePolicy().mode !== 'prototype') notFound()
 

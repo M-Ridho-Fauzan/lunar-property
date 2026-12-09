@@ -102,7 +102,8 @@ const pages = defineCollection({
   schema: publicationSchema(s
     .object({
       title: s.string().max(99),
-      slug: s.slug('global', ['admin', 'login', 'prototype', 'apartemen']),
+      slug: s.slug('global', ['admin', 'login', 'prototype', 'apartemen', 'posts', 'sitemap.xml', 'robots.txt', 'favicon.ico', 'apple-icon.png']),
+      description: s.string().max(999).optional(),
       body: s.mdx()
     })
     .transform(data => ({ ...data, permalink: `/${data.slug}` })))
@@ -151,7 +152,7 @@ export default defineConfig({
     clean: true
   },
   collections: { options, categories, tags, pages, posts, apartments },
-  markdown: { rehypePlugins: [rehypePrettyCode] },
+  markdown: { rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark-high-contrast' }]] },
   prepare: ({ categories, tags, posts }) => {
     const docs = posts.filter(post => post != null)
 

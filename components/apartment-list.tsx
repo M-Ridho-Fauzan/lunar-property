@@ -7,19 +7,26 @@ import { RentalOptions } from '@/components/rental-options'
 type Props = {
   apartments: NonNullable<Apartment>[]
   heading: 'h2' | 'h3'
+  prioritizeFirstCover?: boolean
 }
 
-export function ApartmentList({ apartments, heading: Heading }: Props) {
+export function ApartmentList({ apartments, heading: Heading, prioritizeFirstCover }: Props) {
   if (!apartments.length) return <p className="collection-empty">There are no apartments to show yet.</p>
 
   return (
     <ul className="apartment-list">
-      {apartments.map(apartment => {
+      {apartments.map((apartment, index) => {
         const cover = apartment.images[0]
         return (
           <li key={apartment.slug}>
             <article className="offering">
-              <MediaFigure image={cover.image} alt={cover.alt} caption={cover.credit} sizes="(min-width: 90rem) 42rem, (min-width: 48rem) 48vw, 100vw" />
+              <MediaFigure
+                image={cover.image}
+                alt={cover.alt}
+                caption={cover.credit}
+                sizes="(min-width: 90rem) 42rem, (min-width: 48rem) 48vw, 100vw"
+                aboveTheFold={prioritizeFirstCover && index === 0}
+              />
               <div className="offering-copy">
                 {apartment.demo && <span className="badge">Demo apartment</span>}
                 <Heading>{apartment.title}</Heading>

@@ -1,5 +1,19 @@
 # Apartment publishing contract
 
+## Collections and authoring
+
+| Collection | Source and output |
+|---|---|
+| Pages | `content/pages/**/*.mdx` supplies the root slug, title, optional description and compiled MDX body. |
+| Posts | `content/posts/**/*.md` supplies the editorial slug, publication dates, optional cover and description, compiled HTML, excerpt, table of contents and taxonomy references. Frontmatter `meta.title` and `meta.description` can override search metadata. |
+| Apartments | `content/apartments/**/*.mdx` supplies the typed property facts, rental options, images, optional SEO fields and compiled MDX body. |
+| Options | `content/options/index.yml` supplies retained starter settings. Lunar identity and navigation use `lib/site-config.ts`. |
+| Categories and tags | YAML provides starter taxonomy. The prepare phase counts eligible posts and derives missing names. There are no taxonomy routes. |
+
+Routes supply the page H1. Start subsections at H2 and nest them in order. Supply a description for each page intended for search and use approved image alt, crop and credit. Give inline Next images an appropriate `sizes` value. Prefer local media with playback controls and explicit user initiation. Run `pnpm run content` and inspect generated data and asset names before testing HTML. See the [content lifecycle](ARCHITECTURE.md#content-and-generated-artifacts) and [collection migration guide](TEMPLATE_GUIDE.md#content-and-route-changes).
+
+## Publication policy
+
 Velite supports pages, posts, options, categories and tags. Pages and posts share a publication gate before MDX, Markdown and public asset processing. Set `draft: true` to exclude a record in both modes. Production also requires `verified: true`, reserved for owner-approved public content. Existing starter records default to unverified and appear only in the labeled prototype. Listing, metadata, taxonomy counts and static parameters use those filtered collections.
 
 Add apartment MDX under `content/apartments/<slug>/index.mdx`. Store referenced photos alongside the record or in its subfolders. The collection feeds `/apartemen` and `/apartemen/<slug>`. The sample studio uses a labeled AI-generated interior study. The excluded draft uses a color square. The six offerings from the owner PDF still require verification.

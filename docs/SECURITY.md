@@ -21,4 +21,12 @@ On 7 December 2026, an unauthenticated GitHub repository metadata request return
 3. If the owner requires removal from reachable history, plan that separately with the maintainer. Preserve an access-controlled backup, coordinate a push freeze and collaborator re-clones, address forks/cached references with their owners or GitHub Support where applicable, and verify every branch and tag. Rotate any actual exposed credentials if later identified. Use redacted secret scanning on the current tree and history before sharing.
 4. Recheck anonymous access and the final tracked tree after the approved remediation. This review made no access, index or history changes.
 
+## Template distribution review
+
+The Phase 07 handoff checked the current file inventory and all 11 commits reachable from local refs. The same two owner PDFs remain tracked and occur in the initial commit. The separate 12-byte editorial attachment is test data under the demo post. Copy source into a fresh directory without Git metadata and exclude `docs/preferences/`. Keep the originals in the existing workspace pending an owner decision.
+
+A redacted pattern check of 97 worktree text files and text in those commits found only the deliberate credential-shaped URL in the invalid-origin test. This check covers selected token and key formats. A maintained scanner, binary and high-entropy checks, service-side settings, other clones and remote visibility remain outside the result. No environment or credential paths were found in the tracked and historical path review. The root has no standalone project license. Source redistribution and asset rights need separate review before third-party sharing.
+
+Treat `docs/BRAND_CONTENT.md`, `assets-local/`, `catatan.md`, local agent history and browser artifacts as excluded by default. Replace or obtain rights for the Lunar wordmark, icon, hero imagery and any retained media. The font notices and individually documented demo credits travel with their applicable assets. Follow the reviewed copy procedure in the [template guide](TEMPLATE_GUIDE.md#prepare-a-clean-source-copy).
+
 [GitHub guidance on removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)

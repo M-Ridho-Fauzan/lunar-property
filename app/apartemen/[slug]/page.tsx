@@ -11,6 +11,7 @@ import { RentalOptions } from "@/components/rental-options";
 import { MDXContent } from "@/components/mdx-content";
 import { MediaFigure } from "@/components/media-figure";
 import { getApartmentBySlug, publishedApartments } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import {
   getPublishedApartmentInquiryDestination,
@@ -30,10 +31,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const apartment = getApartmentBySlug((await params).slug);
   if (!apartment) notFound();
-  return {
+  const [cover] = apartment.images;
+  return pageMetadata({
+    path: apartment.permalink,
     title: apartment.seo?.title ?? apartment.title,
-    description: apartment.seo?.description,
-  };
+    description: apartment.seo?.description ??
+      `${apartment.roomType} in ${apartment.location.building}, ${apartment.location.city}, for up to ${apartment.maxGuests} guests.`,
+    image: { ...cover.image, alt: cover.alt },
+  });
 }
 
 export default async function ApartmentPage({ params }: Props) {
@@ -68,6 +73,7 @@ export default async function ApartmentPage({ params }: Props) {
           image={cover.image}
           alt={cover.alt}
           caption={cover.credit}
+          aboveTheFold
           sizes="(min-width: 90rem) 34rem, (min-width: 56rem) 42vw, calc(100vw - 2.5rem)"
         />
         {galleryImages.length > 0 && (

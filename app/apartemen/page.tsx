@@ -1,16 +1,17 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { ApartmentList } from '@/components/apartment-list'
 import { publishedApartments } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { getSitePolicy } from '@/lib/site-policy'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: siteConfig.routes.apartments,
   title: `Apartment catalog | ${siteConfig.name}`,
   description: 'Browse apartments by building and city, then review the space, guest capacity and rental options for each stay.'
-}
+})
 
 export default function ApartmentsPage() {
   const prototype = getSitePolicy().mode === 'prototype'
@@ -27,7 +28,7 @@ export default function ApartmentsPage() {
             : 'Find each apartment’s location, layout and rental terms before making an inquiry.'}</p>
         </div>
       </header>
-      <ApartmentList apartments={publishedApartments} heading="h2" />
+      <ApartmentList apartments={publishedApartments} heading="h2" prioritizeFirstCover />
     </>
   )
 }

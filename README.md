@@ -1,21 +1,21 @@
 # Lunar Property
 
-A static-first apartment showcase in preparation. This workspace currently contains a Next.js and Velite publishing starter. Its routes serve sample posts and pages. The Lunar catalog and inquiry flow are planned.
+Lunar Property is a static-first apartment showcase and inquiry prototype. The landing page, catalog, apartment detail and editorial examples render from local content. The default build labels demo content, prevents indexing and previews inquiries in the browser.
 
-Start with the [foundation report](docs/FOUNDATION-REPORT.md) for the December 5, 2026 baseline, the [readiness checklist](docs/READINESS-CHECKLIST.md) for release gates, and [PRODUCT.md](PRODUCT.md) for owner scope.
+Use Node.js 22 and pnpm 10 with the existing lockfile. Run these commands from the repository root.
 
-## Local commands
+```sh
+pnpm install --frozen-lockfile
+pnpm run dev
+```
 
-Use pnpm and the existing lockfile. In a fresh authorized checkout, install with `pnpm install --frozen-lockfile`. This workspace already has dependencies.
+Next.js runs strict Velite compilation before the development server starts. On a fresh checkout, start Next once with `pnpm run dev` or run `pnpm run build` before `pnpm run typecheck`. This generates both the content types and Next's static-image declarations. See [Testing](docs/TESTING.md) for the production build, lint and browser gates.
 
-| Command | Purpose |
+| Start here | What to read |
 |---|---|
-| `pnpm run content` | Rebuild generated Velite collections and static assets |
-| `pnpm run typecheck` | Check TypeScript without writing a build-info cache |
-| `pnpm run dev` | Start the existing Next.js development server and content watcher |
-| `pnpm run build` | Run the production build |
-| `pnpm start` | Serve a successful production build locally |
-
-Both Next.js build and dev await the initial Velite compilation. Posts use an explicit updated date when supplied and otherwise use the publication date. Run the content command before a standalone typecheck in a clean checkout. See [testing](docs/TESTING.md) and the [remediation results](docs/FOUNDATION-REPORT.md#roadmap-step-1-remediation).
-
-Original source PDFs are in `docs/preferences/`. Keep them outside `public/`. See [START-HERE](docs/START-HERE.md) for the next implementation decision.
+| Review the current handoff | [Project status and workflows](docs/START-HERE.md) |
+| Work on Lunar | [Agent instructions](AGENTS.md), [product scope](PRODUCT.md), [design](DESIGN.md) |
+| Understand the code | [Architecture and project structure](docs/ARCHITECTURE.md), [content publishing](docs/CONTENT.md) |
+| Start another website | [Template customization guide](docs/TEMPLATE_GUIDE.md) |
+| Review validation | [Phase 07 QA](docs/QA_REPORT.md), [readiness checklist](docs/READINESS-CHECKLIST.md) |
+| Prepare a release | [SEO](docs/SEO.md), [deployment](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [owner decisions](docs/OPEN-QUESTIONS.md) |

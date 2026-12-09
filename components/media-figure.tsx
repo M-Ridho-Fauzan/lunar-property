@@ -7,14 +7,17 @@ type MediaFigureProps = {
   caption?: string
   sizes: string
   linkToFullImage?: boolean
+  aboveTheFold?: boolean
 }
 
-export function MediaFigure({ image, alt, caption, sizes, linkToFullImage }: MediaFigureProps) {
+export function MediaFigure({ image, alt, caption, sizes, linkToFullImage, aboveTheFold }: MediaFigureProps) {
   const preview = (
     <Image
       src={image}
       alt={alt}
       sizes={sizes}
+      loading={aboveTheFold ? 'eager' : undefined}
+      fetchPriority={aboveTheFold ? 'high' : undefined}
       placeholder={image.blurDataURL ? 'blur' : 'empty'}
     />
   )

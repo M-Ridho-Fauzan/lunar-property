@@ -1,11 +1,11 @@
 # Quality gates
 
-Run from the project root with the locked pnpm graph. Record the command, exit code, mode, route, browser and exact blocker. The dated results live in [FOUNDATION-REPORT](FOUNDATION-REPORT.md).
+Run from the project root with the locked pnpm graph. Record the command, exit code, mode, route, browser and exact blocker. See the [foundation history](FOUNDATION-REPORT.md) and the [Phase 07 report](QA_REPORT.md).
 
 | Gate | Command or test | Acceptance |
 |---|---|---|
 | Content | `pnpm run content` | Clean build without Git and with spaces in the path. Inspect generated JSON and image outputs. Reject duplicate slugs, invalid options, bounds and missing published assets. |
-| Types | `pnpm run typecheck` | Strict no-emit TypeScript succeeds after successful content generation. A declarations-only pass is insufficient for release. |
+| Types | `pnpm run typecheck` | Strict no-emit TypeScript succeeds after content generation and initial Next startup or build. Next creates `next-env.d.ts`, which supplies types for imported WebP files. |
 | Production | `pnpm run build`, then `pnpm start` | Single ordered content phase, usable HTML, correct route list, no unhandled rejection. |
 | Lint and formatting | `pnpm run lint` | Runs independently of Next build and checks maintained source. |
 | Unit | Policy and eligibility cases in `pnpm run test:e2e` | Missing recipient/invalid mode, bounds, dates in the approved property zone, Unicode, ampersands and newlines. Decode the query once and compare to the input. |
@@ -18,6 +18,6 @@ Run from the project root with the locked pnpm graph. Record the command, exit c
 
 Run `pnpm exec playwright install chromium` for the default browser, or set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` to use installed Chrome. Then run `pnpm run test:e2e`. The suite builds and starts a local production artifact with prototype settings. To test the production configuration with a synthetic canonical host, set `LUNAR_TEST_PRODUCTION=1` and rerun. Run these sequentially because they share build output and a loopback port. In PowerShell, set variables with `$env:LUNAR_TEST_PRODUCTION='1'` and clear them with `Remove-Item Env:LUNAR_TEST_PRODUCTION` afterward.
 
-The ESLint stack uses TypeScript ESLint and the version-matched Next Core Web Vitals rules. Playwright checks the Jakarta date boundary, civil dates, option and occupancy limits, local preview invalidation and URL decoding. The axe run exercises the apartment inquiry with visible field errors in both themes. A live-path smoke uses an isolated synthetic inventory and intercepted WhatsApp navigation. Production contact, full accessibility review, approved imagery and copy, performance measurements and history secret scans remain release gates.
+The ESLint stack uses TypeScript ESLint and the version-matched Next Core Web Vitals rules. Playwright checks the Jakarta date boundary, civil dates, option and occupancy limits, local preview invalidation and URL decoding. The axe run covers the prototype, editorial, 404 and apartment routes in both themes, including the inquiry after form validation. The repository suite uses unverified starter content and checks an empty production artifact. For a positive production check use temporary synthetic approved records with a reserved host and intercept any external handoff. Actual production contact, accessibility review, approved imagery and copy, host performance and history secret scans remain release gates.
 
-For CI, propose frozen install → content → types/lint/unit → production build → local browser tests. Confirm the production build's own content step works in a clean checkout. Check prototype and official-host behavior independently after deployment. Do not send messages, disclose test inputs, or update screenshot baselines automatically.
+For CI, use frozen install → content → lint → production build → types and local tests. The Playwright suite includes the unit-level checks. Confirm the production build's own content step works in a clean checkout. Check prototype and official-host behavior independently after deployment. Do not send messages, disclose test inputs, or update screenshot baselines automatically.

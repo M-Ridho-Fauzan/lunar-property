@@ -1,11 +1,12 @@
 ---
 title: About Me
 slug: about
+description: Sample MDX page demonstrating an image and editorial formatting.
 ---
 
 ## Hello {props.name.toUpperCase()}
 
-<Image src="cover.webp" width={800} height={500} alt="" />
+<Image src="cover.webp" width={800} height={500} sizes="(min-width: 48rem) 42rem, calc(100vw - 2.5rem)" alt="" />
 
 <div className="note">
 

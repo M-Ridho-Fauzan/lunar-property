@@ -46,6 +46,14 @@ Baseline and roadmap step 1 recorded 5 December 2026. Local prototype safety and
 - [x] Verified touch, multi-photo layout and facilities on isolated synthetic inventory. Intercepted the canonical WhatsApp navigation locally and confirmed the alternate origin only previews.
 - [ ] Owner and operator confirm the production origin, recipient, rental calendar and eligible inventory before enabling handoff with `APARTMENT_WHATSAPP_VERIFIED=1`.
 
+## Phase 07 local acceptance
+
+- [x] Verified prototype and empty production indexing behavior, plus canonical, social metadata and sitemap eligibility on a separate local production-configured build with temporary synthetic content.
+- [x] Verified both local browser suites and the detail form error state in both themes. Reviewed mobile, tablet and desktop layouts and recorded loopback lab results.
+- [x] Documented the current architecture, content migration, reusable setup and project-specific boundaries. [Phase 07 results](QA_REPORT.md) · [Template guide](TEMPLATE_GUIDE.md)
+- [x] Verified frozen install with a new pnpm store, strict content, lint, the Next build, six targeted browser tests and post-build typecheck in a Git-free temporary copy. [Final handoff verification](QA_REPORT.md#final-handoff-verification)
+- [ ] Before release, repeat the host checks with owner-approved content and the approved deployment configuration. Before template distribution, resolve or exclude the private source materials identified in [Security](SECURITY.md#private-requirement-pdfs).
+
 ## Design and journey acceptance
 
 - [ ] Confirm a named unit, pricing basis and supported terms are understandable before inquiry. Keyboard and touch can reach the form from its listing.

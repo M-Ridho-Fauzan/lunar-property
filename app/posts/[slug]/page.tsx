@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { MediaFigure } from "@/components/media-figure";
 import { getPostBySlug, publishedPosts } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -37,8 +38,14 @@ export default async function PostPage({ params }: PostProps) {
 export async function generateMetadata({ params }: PostProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (post == null) return {};
-  return { title: post.title, description: post.description };
+  if (post == null) notFound();
+  return pageMetadata({
+    path: post.permalink,
+    title: post.meta.title ?? post.title,
+    description: post.meta.description ?? post.description,
+    image: post.cover,
+    type: "article",
+  });
 }
 
 export function generateStaticParams() {

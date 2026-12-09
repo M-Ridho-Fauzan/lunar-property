@@ -2,6 +2,8 @@
 
 Read [PRODUCT.md](PRODUCT.md) for scope. Work from the existing root-level App Router and pnpm lockfile. Check installed versions before changing APIs. Use Context7 and matching upstream docs for version-sensitive decisions.
 
+Start a new project from the reviewed source copy described in the [template guide](docs/TEMPLATE_GUIDE.md). The [handoff](docs/START-HERE.md) records the status of the reference and the separate release gates.
+
 | When working on | Read or use |
 |---|---|
 | Architecture, configuration or dependencies | [ARCHITECTURE](docs/ARCHITECTURE.md), package.json, lockfile |

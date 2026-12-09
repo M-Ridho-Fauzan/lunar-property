@@ -24,7 +24,7 @@ The semantic CSS variables in `app/globals.css` preserve the source swatches. Da
 
 | Element | Specification |
 |---|---|
-| Type | Cormorant Garamond headings and DM Sans body. Self-hosted Latin variable WOFF2 files cover weights 400?700 and use font-display swap. Display 44–80px, section 32–48px, unit heading 24–32px, body 16–18px at 1.5 line height, compact labels 14px. Use rem units and verify zoom. |
+| Type | Cormorant Garamond headings and DM Sans body. Self-hosted Latin variable WOFF2 files cover weights 400–700 and use font-display swap. Display 44–80px, section 32–48px, unit heading 24–32px, body 16–18px at 1.5 line height, compact labels 14px. Use rem units and verify zoom. |
 | Space | 4, 8, 12, 16, 24, 32, 48, 64, 96 and 144px. Gutters 20/32/48px. Reading measure about 65 characters. Maximum composition width 1440px. |
 | Layout | Single readable column on narrow screens. Expand facts and gallery when the content fits. At wide sizes pair one dominant photo with two supporting images. Preserve the DOM reading order. |
 | Controls | 1px visible boundary where required, 2–4px corners, proposed touch area 44px. Let date controls and long rental options wrap. Keep labels visible above fields. |
@@ -44,7 +44,7 @@ Use licensed room, building and amenity photos with dimensions, intentional foca
 - Use `button` and `button--primary` for native actions or navigation styled as a button. Use `text-link` for prose navigation, `field` and `field-control` for labeled controls, and `badge` for short factual labels. `editorial-card` provides a bordered surface with a split variant. Control borders, focus, error and disabled states have independent roles.
 - The responsive shell uses 20, 32 and 48px gutters. A 7:5 editorial grid starts at 896px. The first detail image spans the gallery width. The landing and catalog share a 3:2 cover and the same Velite-backed offering summary. `MediaFigure` preserves the image description and credit. Art-direct the homepage hero crop against the licensed property photography before launch.
 
-Font source and license files are retained with the assets. [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) ? [Cormorant OFL](public/fonts/cormorant-garamond-OFL.txt) ? [DM Sans](https://fonts.google.com/specimen/DM+Sans) ? [DM Sans OFL](public/fonts/dm-sans-OFL.txt)
+The bundled fonts have accompanying license files in `public/fonts/`. Review owner artwork and demo media separately when preparing a distribution copy. [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) · [Cormorant OFL](public/fonts/cormorant-garamond-OFL.txt) · [DM Sans](https://fonts.google.com/specimen/DM+Sans) · [DM Sans OFL](public/fonts/dm-sans-OFL.txt)
 
 ## Motion in the apartment journey
 

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 
 import { MDXContent } from '@/components/mdx-content'
 import { getPageBySlug, publishedPages } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
 
@@ -27,8 +28,12 @@ export default async function PagePage({ params }: Props) {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const page = getPageBySlug(slug)
-  if (page == null) return {}
-  return { title: page.title }
+  if (page == null) notFound()
+  return pageMetadata({
+    path: page.permalink,
+    title: page.title,
+    description: page.description
+  })
 }
 
 export function generateStaticParams() {

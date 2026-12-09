@@ -1,9 +1,10 @@
 ---
 title: Contact
 slug: contact
+description: Sample MDX page demonstrating callouts, media, and GitHub Flavored Markdown.
 ---
 
-## Heading (rank 1)
+## Callout and media examples
 
 <Callout>This is a default callout</Callout>
 
@@ -11,7 +12,7 @@ slug: contact
 
 <Callout type="danger">This is a danger callout</Callout>
 
-<Image src="journal.webp" width={800} height={500} alt="" />
+<Image src="journal.webp" width={800} height={500} sizes="(min-width: 48rem) 42rem, calc(100vw - 2.5rem)" alt="" />
 
 ## Heading 2
 
@@ -42,28 +43,30 @@ some.code()
 a [link](https://example.com), an ![](journal.webp), some _emphasis_,
 something **strong**, and finally a little `code()`.
 
-# GFM
+## GitHub Flavored Markdown
 
-## Autolink literals
+### Autolink literals
 
 www.example.com, https://example.com, and contact@example.com.
 
-## Footnote
+### Footnote
 
 A note[^1]
 
 [^1]: Big note.
 
-## Strikethrough
+### Strikethrough
 
 ~one~ or ~~two~~ tildes.
 
-## Table
+### Table
 
 | a   | b   |   c |  d  |
 | --- | :-- | --: | :-: |
 
-## Tasklist
+### Tasklist
 
-- [ ] to do
-- [x] done
+<ul>
+  <li><label><input type="checkbox" disabled /> To do</label></li>
+  <li><label><input type="checkbox" checked disabled /> Done</label></li>
+</ul>

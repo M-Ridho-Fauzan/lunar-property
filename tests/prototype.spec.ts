@@ -38,8 +38,13 @@ test('only the configured production host is exempt from the host-level restrict
 
   const robots = await request.get('/robots.txt')
   expect(robots.ok()).toBeTruthy()
-  expect(await robots.text()).toMatch(/Allow: \/\s/)
-  expect(await request.get('/sitemap.xml').then(result => result.status())).toBe(404)
+  const directives = await robots.text()
+  expect(directives).toMatch(/Allow: \/\s/)
+  expect(directives).not.toMatch(/Sitemap:/i)
+  const sitemap = await request.get('/sitemap.xml')
+  expect(sitemap.status()).toBe(200)
+  expect(await sitemap.text()).toMatch(/<urlset\b[^>]*>\s*<\/urlset>/)
+  expect(await response.text()).not.toMatch(/rel="canonical"|property="og:url"/)
 })
 
 test('publication excludes drafts and unknown slugs and keeps starter content in prototype', async ({ request }) => {
@@ -57,11 +62,19 @@ test('publication excludes drafts and unknown slugs and keeps starter content in
     expect(html).toContain('/posts/hello-world')
     expect(post.status()).toBe(200)
     expect(about.status()).toBe(200)
+    for (const route of ['/about', '/contact', '/posts/hello-world', '/posts/style-guide', fixture]) {
+      const html = await (await request.get(route)).text()
+      expect(html.match(/<h1\b/g), route).toHaveLength(1)
+      expect(html, route).toMatch(/name="description" content="[^"]+"/)
+      expect(html, route).toMatch(/name="robots" content="[^"]*noindex/)
+      expect(html, route).not.toMatch(/rel="canonical"|property="og:url"/)
+    }
   }
 
   for (const path of ['/posts/publication-safety-draft', '/publication-safety-draft-page', '/posts/nonexistent-safety-check', '/nonexistent-safety-check']) {
     const response = await request.get(path)
     expect(response.status()).toBe(404)
+    expect(await response.text()).toContain('Page not found')
     expect(await response.text()).not.toMatch(/safety-(?:mdx-)?draft-marker/)
   }
 })
@@ -111,11 +124,13 @@ test('the synthetic inquiry stays in the browser', async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(fixture + '$'))
 })
 
-test('axe checks the prototype inquiry and apartment routes', async ({ page }) => {
+test('axe checks the prototype apartment, inquiry and editorial routes', async ({ page }) => {
   test.skip(production, 'Prototype-only fixtures')
+  test.setTimeout(60_000)
   await page.setViewportSize({ width: 390, height: 844 })
+  const routes = ['/', fixture, '/apartemen', '/apartemen/sample-apartment', '/about', '/contact', '/posts/hello-world', '/posts/style-guide', '/nonexistent-safety-check']
   for (const theme of ['dark', 'light']) {
-    for (const route of ['/', fixture, '/apartemen', '/apartemen/sample-apartment']) {
+    for (const route of routes) {
       await page.goto(route)
       const toggle = page.getByRole('button', { name: 'Light theme' })
       const currentLight = await page.locator('html').evaluate(root => root.classList.contains('light'))
@@ -126,9 +141,14 @@ test('axe checks the prototype inquiry and apartment routes', async ({ page }) =
         await page.getByRole('link', { name: 'Preview inquiry' }).click()
         await page.getByRole('button', { name: 'Preview message' }).click()
         await expect(page.getByLabel('Arrival date')).toHaveAttribute('aria-invalid', 'true')
+        await expect(page.getByLabel('Arrival date')).toBeFocused()
+        await expect.poll(() => page.getByLabel('Rental option').evaluate(control => {
+          const { x, y, width, height } = control.getBoundingClientRect()
+          return document.elementFromPoint(x + width / 2, y + height / 2) === control
+        })).toBe(true)
       }
       const violations = await page.evaluate(async () => {
-        const result = await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
+        const result = await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } })
         return result.violations.map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(node => node.target) }))
       })
       expect(violations, `${route} (${theme})`).toEqual([])
