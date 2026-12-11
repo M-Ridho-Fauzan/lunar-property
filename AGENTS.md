@@ -4,6 +4,8 @@ Read the [PMS handoff](docs/PMS-HANDOFF.md) for the approved direction and curre
 
 Develop the PMS in the Lunar repository. Use the reviewed source copy described in the [template guide](docs/TEMPLATE_GUIDE.md) when starting a separate project. The [V1 handoff](docs/START-HERE.md) records the static foundation and its separate release gates.
 
+See [development tooling](docs/DEVELOPMENT-TOOLING.md) for formatting commands, Windows executable checks, and primary skill selection.
+
 | When working on | Read or use |
 |---|---|
 | Architecture, configuration or dependencies | [ARCHITECTURE](docs/ARCHITECTURE.md), package.json, lockfile |

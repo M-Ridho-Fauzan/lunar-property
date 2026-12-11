@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.avif binary
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.mp3 binary
+*.mp4 binary
+*.pdf binary
+*.woff2 binary
+
+# The historical Velite demo uses a plain-text fixture with a .pdf suffix.
+content/posts/2024-05-08-hello-world/pdf.pdf text eol=lf !diff !merge

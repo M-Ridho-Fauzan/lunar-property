@@ -1,0 +1,29 @@
+# Build output, caches, and test artifacts
+node_modules/
+/.next/
+/.velite/
+/.vercel/
+/.cache/
+/.pnpm-store/
+/.playwright/
+/.playwright-cli/
+/build/
+/coverage/
+/out/
+/playwright-report/
+/test-results/
+/public/static/
+/next-env.d.ts
+*.tsbuildinfo
+
+# Generated lockfiles, test snapshots, and private local files
+/pnpm-lock.yaml
+/skills-lock.json
+*.snap
+/.agents/
+/.codex/
+/.aws/
+/.env*
+/assets-local/
+/docs/preferences/
+/catatan.md

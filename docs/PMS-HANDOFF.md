@@ -1,6 +1,13 @@
 # Lunar Property PMS handoff
 
-Phase 00 and Phase 01 are complete. Workspace verification confirmed the existing Lunar and Arka checkouts, the Lunar integration branch on GitHub and the published V1 recovery tag.
+Phases 00, 01, and 02 are complete. Workspace verification confirmed the Lunar and Arka checkouts, the Lunar integration branch on GitHub, and the published V1 recovery tag. Phase 02 established the project formatting configuration and verified it on a limited sample. The [development tooling guide](DEVELOPMENT-TOOLING.md) records the approved working model, Git workflow, and validation commands.
+
+## Tooling limitations and deferred work
+
+- Use host PowerShell or narrowly scoped approval when Windows sandbox restrictions block npm, pnpm, Codex, or Playwright CLI shims.
+- System Chrome passed the isolated Playwright smoke test on the host. Startup timed out in the managed sandbox. Interactive VS Code format-on-save remains unverified.
+- Evaluate Gitleaks and any additional security tools in Phase 04. Evaluate Docker and the local Supabase runtime in the relevant database phases.
+- Review the Supabase project scope and permissions before database work. Phase 02 did not access live Supabase.
 
 ## Current implementation
 
@@ -30,7 +37,7 @@ Lunar is temporarily public. The owner will handle the change to private visibil
 
 - Phase 00 — Project Discovery & Context Handoff (completed)
 - Phase 01 — Workspace & Repository Integration (completed)
-- Phase 02 — Skills, Plugins & MCP Assessment
+- Phase 02 — Skills, Plugins & MCP Assessment (completed)
 - Phase 03 — Comparative Codebase & Feature Audit
 - Phase 04 — Security & Dependency Modernization
 
