@@ -1,12 +1,12 @@
 # Lunar Property PMS handoff
 
-Phase 00 is complete. Phase 01 is in progress. Phase 01B prepares the local recovery point, integration branch and documentation for review.
+Phase 00 and Phase 01 are complete. Workspace verification confirmed the existing Lunar and Arka checkouts, the Lunar integration branch on GitHub and the published V1 recovery tag.
 
 ## Current implementation
 
-[Lunar Property](https://github.com/M-Ridho-Fauzan/lunar-property) is the final development repository and remains public. Its current implementation is the static-first V1 apartment site with local content, search discovery and inquiry previews. V1 remains in place until the relevant migration phases are complete. Keep its [foundation handoff](START-HERE.md), [product scope](../PRODUCT.md) and [test evidence](QA_REPORT.md) available throughout the transition.
+[Lunar Property](https://github.com/M-Ridho-Fauzan/lunar-property) is the final development repository. Its current implementation is the static-first V1 apartment site with local content, search discovery and inquiry previews. V1 remains in place until the relevant migration phases are complete. Keep its [foundation handoff](START-HERE.md), [product scope](../PRODUCT.md) and [test evidence](QA_REPORT.md) available throughout the transition.
 
-The V1 recovery commit is `e06fd2c7f2e2ec78838f572d1f8a6781d6f2fcdc`. The local annotated tag `v1.0-static` and the starting point of `develop/pms` use that commit. Keep `main` as the stable V1 baseline during integration.
+The V1 recovery commit is `e06fd2c7f2e2ec78838f572d1f8a6781d6f2fcdc`. The annotated tag `v1.0-static` points to that commit locally and on GitHub. Keep `main` at the stable V1 baseline and use `develop/pms` for PMS integration.
 
 ## Approved direction and pending decisions
 
@@ -20,16 +20,16 @@ Use [Arka Property](https://github.com/M-Ridho-Fauzan/arka-property) for functio
 
 Arka documentation, AI-generated instructions, seed data, admin workflows and SEO implementation may be stale, ambiguous or incorrect. In the relevant approved phases, verify candidate capabilities against actual source code, database schema, runtime behavior and confirmed business requirements. Record discrepancies and confirm desired behavior before adopting a capability or reusing code.
 
-## Public repository review
+## Repository handling
 
-Before any push, review unresolved distribution concerns in the proposed changes and in any refs to be published, including the V1 recovery tag. The V1 baseline already tracks documents under `docs/preferences/` and `docs/BRAND_CONTENT.md`. Review publication rights and handling with the owner. Keep credentials, private Arka source and documents, and sensitive business information out of Lunar changes. See the [V1 distribution review](SECURITY.md#template-distribution-review).
+Lunar is temporarily public. The owner will handle the change to private visibility. Retain `docs/BRAND_CONTENT.md`. Commit `c4e54d5` records the approved removal of the two owner PDFs from the integration branch. Keep credentials, private Arka source and documents, and sensitive business information out of Lunar changes.
 
 ## Approved roadmap
 
 ### Stage I — Discovery & Technical Assessment
 
 - Phase 00 — Project Discovery & Context Handoff (completed)
-- Phase 01 — Workspace & Repository Integration (in progress)
+- Phase 01 — Workspace & Repository Integration (completed)
 - Phase 02 — Skills, Plugins & MCP Assessment
 - Phase 03 — Comparative Codebase & Feature Audit
 - Phase 04 — Security & Dependency Modernization
